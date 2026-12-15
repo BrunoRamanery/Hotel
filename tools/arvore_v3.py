@@ -703,11 +703,20 @@ cena("susp_dia", [
 # v1.5.0 — O BAILE DA FUNDAÇÃO (fecha o Ato 1 e abre o Ato 2)
 # Blocos B1 a B11 do mapa do Bruno. Para o Thiago: o dono do castelo é "o Conde"; ninguém é monstro (a névoa funciona).
 # =====================================================================
+# TRAVA (pedido do Bruno, 15/12): o Baile fica fechado até a missão da roupa (Louise) e as outras missões pré-Baile existirem.
+# Para abrir o Baile: definir a flag "baile_aberto". Enquanto isso, mostra a tela "em breve".
 _be = _cena("baile_entrada")
 for _k in ("narrativa", "destino_auto", "chegada"):
     _be.pop(_k, None)
 _be["tipo"] = "condicional"
-_be["dados"] = {"flag": "vestido_estado", "casos": {"concluido": "baile_arrumar_louise"}, "padrao": "baile_arrumar_jonathan", "raiz": True}
+_be["dados"] = {"flag": "baile_aberto", "casos": {"true": "baile_pre"}, "padrao": "baile_em_breve", "raiz": True}
+cena("baile_pre", None, tipo="condicional",
+     dados={"flag": "vestido_estado", "casos": {"concluido": "baile_arrumar_louise"}, "padrao": "baile_arrumar_jonathan", "raiz": True})
+cena("baile_em_breve", [
+    "As portas do salão de festas estão fechadas por dentro. Do outro lado vêm vozes, passos e o som de móveis sendo arrastados.",
+    "Alguém prende um cartaz na maçaneta, com uma letra caprichada: “Ainda não. A noite ainda não chegou.”",
+    sis("O <b>Baile da Fundação</b> ainda não está pronto nesta versão. Ele será o próximo capítulo. Seu progresso foi salvo; você pode continuar explorando o hotel."),
+], destino_auto="hub_salao_festas", chegada={"tempo": 3}, dados={"raiz": True}, fundo="salao_festas")
 
 BAILE_ABRE = {"flags": {"baile_inicio": True, "noite_livre": True, "lugar": "salao_festas"}, "tempo": 40}
 

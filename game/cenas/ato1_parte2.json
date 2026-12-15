@@ -10302,11 +10302,11 @@
   {
     "id": "baile_entrada",
     "dados": {
-      "flag": "vestido_estado",
+      "flag": "baile_aberto",
       "casos": {
-        "concluido": "baile_arrumar_louise"
+        "true": "baile_pre"
       },
-      "padrao": "baile_arrumar_jonathan",
+      "padrao": "baile_em_breve",
       "raiz": true
     },
     "fundo": "salao_festas",
@@ -10451,6 +10451,37 @@
     },
     "destino_auto": "hub_suite14",
     "fundo": "suite14"
+  },
+  {
+    "id": "baile_pre",
+    "tipo": "condicional",
+    "dados": {
+      "flag": "vestido_estado",
+      "casos": {
+        "concluido": "baile_arrumar_louise"
+      },
+      "padrao": "baile_arrumar_jonathan",
+      "raiz": true
+    }
+  },
+  {
+    "id": "baile_em_breve",
+    "chegada": {
+      "tempo": 3
+    },
+    "narrativa": [
+      "As portas do salão de festas estão fechadas por dentro. Do outro lado vêm vozes, passos e o som de móveis sendo arrastados.",
+      "Alguém prende um cartaz na maçaneta, com uma letra caprichada: “Ainda não. A noite ainda não chegou.”",
+      {
+        "estilo": "sistema",
+        "texto": "O <b>Baile da Fundação</b> ainda não está pronto nesta versão. Ele será o próximo capítulo. Seu progresso foi salvo; você pode continuar explorando o hotel."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_salao_festas",
+    "fundo": "salao_festas"
   },
   {
     "id": "baile_arrumar_louise",
