@@ -698,3 +698,346 @@ cena("susp_dia", [
 ], destino_auto="hub_suite14",
    chegada={"definir": {"suspeita": 50, "fome": 55, "cansaco": 70}, "barras": {"vida": 15}, "flags": {"lugar": "suite14"}, "tempo": 5},
    dados={"raiz": True}, fundo="suite14")
+
+# =====================================================================
+# v1.5.0 — O BAILE DA FUNDAÇÃO (fecha o Ato 1 e abre o Ato 2)
+# Blocos B1 a B11 do mapa do Bruno. Para o Thiago: o dono do castelo é "o Conde"; ninguém é monstro (a névoa funciona).
+# =====================================================================
+_be = _cena("baile_entrada")
+for _k in ("narrativa", "destino_auto", "chegada"):
+    _be.pop(_k, None)
+_be["tipo"] = "condicional"
+_be["dados"] = {"flag": "vestido_estado", "casos": {"concluido": "baile_arrumar_louise"}, "padrao": "baile_arrumar_jonathan", "raiz": True}
+
+BAILE_ABRE = {"flags": {"baile_inicio": True, "noite_livre": True, "lugar": "salao_festas"}, "tempo": 40}
+
+cena("baile_arrumar_louise", [
+    "Na hora do baile você abre o armário da suíte e encontra o que já esperava: nenhum terno, nada além de duas camisas amassadas e o casaco do dia em que chegou.",
+    "Alguém bate à porta, duas vezes, num ritmo alegre. É Louise, de braços cheios, com Gabriel atrás dela, tentando carregar uma caixa e uma sapateira ao mesmo tempo.",
+    f("louise", "Jovem! O Gabriel me contou que você não tem o que vestir. Isso é um crime, e eu não deixo crime acontecer em noite de baile."),
+    f("gabriel", "Ela passou duas horas revirando as nossas malas."),
+    f("louise", "Duas horas bem gastas. Tire essa camisa. Não, tire. Eu já vi gente nua, meu bem."),
+    "Em dez minutos você está dentro de uma camisa de linho branco, um colete azul-noite e uma gravata que Louise amarra duas vezes, desamarra e amarra de novo, com a língua entre os dentes.",
+    "Ela dá um passo para trás e te olha de cima a baixo. Depois bate palmas, sozinha.",
+    f("louise", "Gabriel. Olhe. Eu disse que ele tinha o rosto de capa de revista."),
+    f("gabriel", "Você está bem, rapaz. De verdade."),
+    f("thiago", "Eu me sinto fantasiado."),
+    f("louise", "Todo mundo se sente, meu bem. A diferença é que você está fantasiado de alguém que se veste bem."),
+    "No espelho do armário, pela primeira vez desde que chegou ao hotel, você não parece um hóspede perdido. Parece alguém que foi convidado.",
+    sis("Você está pronto para o <b>Baile da Fundação</b>. Daqui em diante, a noite é livre: as regras dos corredores não valem hoje."),
+], destino_auto="baile_chegada",
+   chegada=dict(BAILE_ABRE, relacoes={"louise": {"afeto": 8}, "gabriel": {"afeto": 3}}, barras={"sanidade": 4}, flags=dict(BAILE_ABRE["flags"], traje_baile="louise")),
+   dados={"raiz": True}, fundo="suite14")
+
+cena("baile_arrumar_jonathan", [
+    "Na hora do baile você abre o armário da suíte e encontra o que já esperava: nenhum terno, nada além de duas camisas amassadas e o casaco do dia em que chegou.",
+    "Alguém bate à porta com impaciência. É Jonathan, com um cabide pendurado no braço e uma expressão de quem faz um grande favor.",
+    f("jonathan", "Não me agradeça. Eu não faço isso por bondade, faço porque o Conde odeia hóspede malvestido na recepção."),
+    "É um terno de veludo escuro, de corte antigo, com botões de osso. Cheira a naftalina e a um perfume que ninguém usa mais.",
+    f("thiago", "De quem era?"),
+    f("jonathan", "De um hóspede que não voltou para buscar. Vista logo."),
+    "O terno serve como se tivesse sido feito para você. Isso, por alguma razão, é pior do que se não servisse.",
+    f("jonathan", "Pronto. Parece quase um de nós."),
+    sis("Você está pronto para o <b>Baile da Fundação</b>. Daqui em diante, a noite é livre: as regras dos corredores não valem hoje."),
+], destino_auto="baile_chegada",
+   chegada=dict(BAILE_ABRE, relacoes={"jonathan": {"afeto": 4}}, barras={"sanidade": -2}, flags=dict(BAILE_ABRE["flags"], traje_baile="jonathan")),
+   dados={"raiz": True}, fundo="suite14")
+
+cena("baile_chegada", [
+    "O salão de festas já não se parece com aquele que você conheceu. Os panos caíram dos lustres, e cada um deles espalha uma luz quente sobre o piso quadriculado, que agora brilha como água escura.",
+    n("Fitas de cetim, confetes e luzes coloridas dão ao salão um ar alegre e quase infantil.", se={"flag": "decoracao_estilo", "valor": "alegre"}),
+    n("Veludo, taças de cristal e velas altas: tudo no salão parece elegante a ponto de intimidar.", se={"flag": "decoracao_estilo", "valor": "elegante"}),
+    n("Candelabros, flores negras e sombras compridas deixam o salão com o ar de uma catedral que decidiu dar uma festa.", se={"flag": "decoracao_estilo", "valor": "gotico"}),
+    n("Retratos antigos, bandeirolas e miniaturas das torres: o salão parece um museu que aprendeu a dançar.", se={"flag": "decoracao_estilo", "valor": "historico"}),
+    n("Globos, sinos e fumaça: o salão tem uma estranheza que dá vontade de olhar duas vezes.", se={"flag": "decoracao_estilo", "valor": "estranho"}),
+    n("O salão é um pouco de tudo ao mesmo tempo, e por isso mesmo é inesquecível.", se={"flag": "decoracao_estilo", "valor": "improvisado"}),
+    "Uma orquestra toca num canto, e você leva um tempo para perceber o que há de errado: não há músicos. Só instrumentos, e o som vindo deles.",
+    "Pessoas de todos os tipos giram pelo salão: casais elegantes, grupos de risos altos, figuras altas demais ou baixas demais, todas bem vestidas. Você se sente, ao mesmo tempo, o mais comum e o mais notado de todos.",
+    "Um silêncio desce sobre a sala. No topo da escada de mármore, um homem alto, de cabelos escuros e pele muito clara, ergue uma taça. Ao lado dele, parada como uma estátua de ferro, uma figura enorme de ombros largos e cicatrizes que parecem costuras.",
+    f("jonathan", "Esse é o Conde, o dono de tudo isto. Não encare."),
+    f("conde", "Boa noite. Dizem que cada casa conta a sua história no dia do aniversário. A minha é curta."),
+    f("conde", "Quando fundei esta fortaleza, não havia estrada, nem hotel, nem nome. Havia pedra, fome e uma promessa. Há quase três mil anos."),
+    "Risos educados. Alguém bate palmas. Você olha à sua volta e percebe que ninguém acha graça de verdade. Eles acham que é verdade.",
+    f("conde", "Esta casa abriga todos os que precisam de abrigo, desde o primeiro dia. E hoje a casa convida todos vocês a lembrarem disso. Divirtam-se."),
+    pens("Três mil anos? Ele não parece ter mais de quarenta."),
+    pens("É uma brincadeira de família. O fundador que o hotel faz questão de manter vivo na lenda. Só pode ser."),
+    pens("Mas ele falou como quem estava lá."),
+], destino_auto="baile_salao",
+   chegada={"conhece": ["conde"], "flags": {"conde_visto": True}, "barras": {"sanidade": -2}, "tempo": 8},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- o salão (hub da festa) ----------
+SALA = {"flag": "sala_baile"}
+def _nao(flag): return {"flag": flag, "diferente": True}
+cena("baile_salao", [
+    "A festa gira à sua volta: valsas, taças, conversas em vozes baixas. A noite ainda é longa.",
+    sis("Você pode conversar com quem quiser. Para o fim da noite chegar, é preciso falar com <b>Mavis</b>, entrar na <b>sala reservada</b> e falar com a <b>Vovó</b>.",
+        se=[_nao("sala_baile")]),
+    n("Jonathan acena de longe, chamando você para a sala reservada, atrás de uma cortina de veludo.", se=[_nao("sala_baile")]),
+    n("As portas de vidro do fundo do salão dão para um jardim escuro e fechado. A Vovó sabe como abri-las.", se=[SALA, _nao("vovo_baile")]),
+], opcoes=[
+    op("baile_o_conde", "Tentar se aproximar do Conde", "baile_conde_barrado", se=[_nao("conde_tentou")]),
+    op("baile_o_mavis", "Procurar Mavis", "baile_mavis", se=[_nao("mavis_baile")]),
+    op("baile_o_sala", "Seguir Jonathan até a sala reservada", "baile_sala", se=[_nao("sala_baile")]),
+    op("baile_o_vovo", "Falar com a Vovó", "baile_vovo", se=[SALA, _nao("vovo_baile")]),
+    op("baile_o_palido", "Falar com o Senhor Pálido", "baile_palido", se=[SALA, _nao("pal_baile")]),
+    op("baile_o_inv", "Falar com o Homem das Faixas", "baile_invisivel", se=[SALA, _nao("inv_baile")]),
+    op("baile_o_arthur", "Falar com Arthur", "baile_arthur", se=[SALA, _nao("arthur_baile")]),
+    op("baile_o_macha", "Conversar com Macha e com o rapaz de olhar inquieto", "baile_macha_cesar", se=[_nao("macha_baile")]),
+    op("baile_o_bufe", "Passar pelo bufê", "baile_bufe", se=[_nao("bufe_baile")]),
+    op("baile_o_fim", "Esperar o fim da noite", "baile_fim",
+       se=[{"flag": "sala_baile"}, {"flag": "mavis_baile"}, {"flag": "vovo_baile"}]),
+], dados={"hub": True, "raiz": True}, fundo="salao_festas")
+
+cena("baile_bufe", [
+    "O bufê tem mais comida do que o refeitório inteiro: pães quentes, queijos, frutas, bolinhos de espinafre e algo vermelho que ninguém sabe o que é. Você come devagar, para não parecer esfomeado.",
+    pens("Pelo menos hoje não vou desmaiar de fome."),
+], destino_auto="baile_salao", chegada={"barras": {"fome": 30}, "flags": {"bufe_baile": True}, "tempo": 10}, dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B3: tentar falar com o Conde ----------
+cena("baile_conde_barrado", [
+    "Você abre caminho entre casais e bandejas, de olho no topo da escada. O Conde conversa com alguém de máscara, de costas para você. Faltam poucos passos.",
+    "Então uma sombra cobre o chão à sua frente. A figura enorme de cicatrizes se coloca entre você e a escada, sem pressa nenhuma, como quem fecha uma porta.",
+    f("mordomo", "O Conde não recebe hóspedes durante a recepção, senhor Thiago. Aproveite o baile."),
+    f("thiago", "Eu só queria agradecer o convite."),
+    f("mordomo", "O convite foi agradecido por quem o enviou. Boa noite."),
+    "A voz é baixa, educada, sem uma gota de ameaça, e é pior que qualquer ameaça. Você nota que as costuras no pescoço dele não são enfeite.",
+    "Por cima do ombro do homem, o Conde vira o rosto e olha você, por um segundo. Sorri de leve. Levanta a taça, quase imperceptível, e volta à conversa.",
+    pens("Ele sabia que eu estava ali. Ele sabe o meu nome."),
+    f("mordomo", "Ele já sabe quem o senhor é. É por isso que eu fico aqui."),
+], destino_auto="baile_salao",
+   chegada={"conhece": ["mordomo"], "flags": {"conde_tentou": True}, "relacoes": {"mordomo": {"afeto": -5}},
+            "barras": {"sanidade": -3, "suspeita": 5}, "tempo": 6},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B4: Mavis e o mistério da mãe ----------
+cena("baile_mavis", [
+    "Você a encontra no fim do salão, junto a uma janela alta. Mavis está de vestido escuro, com os cabelos presos, e segura uma taça que não bebeu.",
+    n("Quando te vê, o rosto dela se abre num sorriso de verdade. Ela olha ao redor do salão e depois para você.", se={"flag": "mavis_estado", "valor": "concluida"}),
+    f("mavis", "Ficou bonito, não é? Eu passei duas semanas nisso. E você ajudou, Thiago, mesmo sem acertar a lista.", ),
+    n("Ela te cumprimenta com um aceno educado, mas se mantém um passo afastada. O salão parece ter sido decorado por outra pessoa, e ela não gosta de admitir.", se={"flag": "mavis_estado", "diferente": "concluida"}),
+    f("mavis", "Você viu o Conde lá em cima? Ele costuma só aparecer uma vez por ano. Hoje é a noite dele."),
+    f("thiago", "Ele... fala como se tivesse fundado o castelo há três mil anos."),
+    f("mavis", "Ele gosta de contar assim. É a história da família."),
+    "Ela olha para o piso brilhante. O sorriso diminui, sem sumir.",
+    f("mavis", "Este baile também é... pesado para mim. Hoje é a noite em que a gente lembra de quem esteve aqui. Minha mãe morreu quando eu era pequena."),
+    f("mavis", "Ninguém me conta como foi. Não teve velório. Não teve túmulo. O Conde chama de 'a noite em que a casa ficou em silêncio' e muda de assunto."),
+    pens("Sem velório. Sem túmulo."),
+    "Ela te olha, esperando uma reação.",
+], opcoes=[
+    op("mavis_b_pergunta", "“Como foi? O que aconteceu naquela noite?”", "baile_mavis_insistiu"),
+    op("mavis_b_silencio", "Ficar ao lado dela, em silêncio", "baile_mavis_silencio"),
+], dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_mavis_insistiu", [
+    f("thiago", "Mas como foi? Alguém tem que saber. Uma pessoa não some sem..."),
+    f("mavis", "Thiago."),
+    "A taça treme na mão dela. Mavis olha para você como olhou na primeira vez em que entrou na biblioteca com os braços cheios de papéis: com pressa de que algo acabasse.",
+    f("mavis", "Eu já perguntei. A vida inteira. Se eu quisesse um interrogatório, eu falava com o Jonathan."),
+    f("mavis", "Obrigada pela conversa. Eu preciso ver o meu pai."),
+    "Ela sai entre os casais, deixando a taça intacta sobre o parapeito.",
+], destino_auto="baile_salao",
+   chegada={"flags": {"mavis_baile": True, "mavis_mae": "insistiu"}, "relacoes": {"mavis": {"afeto": -5}}, "barras": {"sanidade": -2}, "tempo": 5},
+   dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_mavis_silencio", [
+    "Você não pergunta nada. Fica ali, ao lado dela, olhando para a mesma janela. A música muda de valsa. Os casais passam e voltam.",
+    "Depois de um tempo, ela encosta o ombro no seu, de leve, como quem testa se o chão aguenta.",
+    f("mavis", "Obrigada por não perguntar."),
+    f("mavis", "Às vezes eu sinto que ela ainda está aqui. Nos corredores, de noite. Quando acordo antes da hora e ouço uma música que ninguém mais ouve."),
+    f("mavis", "Eu nunca contei isso a ninguém."),
+    pens("Uma música que ninguém mais ouve."),
+    "Você sente a cabeça pesar, como se uma peça estivesse prestes a encaixar. Mas não encaixa. Ainda não.",
+    f("mavis", "Venha. Eu te apresento o doce que ninguém come e todo mundo elogia."),
+    "Ela ri baixo, enxugando os olhos com o dorso da mão, e te leva de volta ao salão.",
+], destino_auto="baile_salao",
+   chegada={"flags": {"mavis_baile": True, "mavis_mae": "silencio"}, "relacoes": {"mavis": {"afeto": 10}}, "barras": {"sanidade": 2}, "tempo": 8},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B5: a sala reservada ----------
+cena("baile_sala", [
+    "Jonathan afasta a cortina de veludo e faz um gesto de garçom de filme. Atrás dela há uma sala menor, de lareira acesa e poltronas fundas, onde o barulho do baile chega abafado.",
+    f("jonathan", "Aqui ficam os convidados que importam. E os que eu não queria deixar do lado de fora, que é o seu caso."),
+    "Você reconhece quase todos. O Homem das Faixas, de óculos escuros e chapéu, brinca com uma taça que ninguém vê esvaziar. A Vovó está numa poltrona, com um xale sobre os joelhos. O Senhor Pálido lê num canto, ignorando a festa. Arthur, de pé junto à lareira, anota alguma coisa num caderno.",
+    "Gabriel e Louise conversam com o casal que ocupa o sofá: Jehan, de camisa branca, e a mulher que ri com ele, luminosa de um jeito difícil de explicar, como se os cabelos dela pegassem a luz errada.",
+    f("jehan", "Thiago! Venha. Quero que conheça a minha esposa. Viviane, este é o rapaz de quem eu falei."),
+    f("viviane", "O que mais faz perguntas no bar e menos bebe. Prazer."),
+    f("thiago", "Prazer. Ele fala bem de você."),
+    f("viviane", "Ele fala bem de todo mundo depois do terceiro copo. Já de mim, fala bem desde o primeiro."),
+    f("jehan", "Ela acha que eu não percebo quando ela me elogia de brincadeira."),
+    "Gabriel levanta a taça na sua direção, e Louise manda um beijo no ar. Você devolve com um aceno envergonhado.",
+    "Atrás de você, a cortina se move outra vez. Mais três pessoas entram: uma mulher de olhar sério, acompanhada de duas moças tão parecidas que só uma coisa as separa, o jeito de ficar de pé.",
+], destino_auto="baile_sala_med",
+   chegada={"conhece": ["viviane"], "relacoes": {"jehan": {"afeto": 3}, "viviane": {"afeto": 4}}, "barras": {"sanidade": -2}, "tempo": 10},
+   dados={"raiz": True}, fundo="salao_festas")
+
+por_medica("baile_sala_med")
+for m, M in MEDICAS:
+    outra = "Rafaela" if m == "amanda" else "Amanda"
+    cena("baile_sala_med_" + m, [
+        f("jonathan", "A doutora Marta, chefe da clínica, e as duas filhas. Uma delas você já conhece."),
+        f("marta", "Doutora Marta. Quem é esse jovem, " + M + "?"),
+        f(m, "É o hóspede que eu atendi, mãe. O Thiago."),
+        f("marta", "O das feridas misteriosas. Prazer. Esta aqui é " + outra + ", minha outra filha."),
+        f("amanda" if outra == "Amanda" else "rafaela", "Mãe fala de você como de um caso de estudo. Não leve a mal."),
+        n("A doutora Marta junta as mãos e te olha por um instante mais longo do que o educado.", se=[{"flag": "lag_estado", "valor": "venceu"}]),
+        f("marta", "Soube que você ajudou o Heitor. Ele voltou para a cama sem se machucar mais do que o necessário. Foi um favor que a clínica não esquece.", se=[{"flag": "lag_estado", "valor": "venceu"}]),
+        f("marta", "Soube que você foi ao encontro do Heitor naquela noite e ajudou a trazê-lo de volta. Não era sua obrigação.", se=[{"flag": "lag_estado", "valor": "lutou"}]),
+        f("marta", "Soube também que você levou comida ao quarto do fim do corredor. Ele partiu em paz. Isso importa mais do que parece.", se=[{"flag": "morte_estado", "valor": "concluida"}]),
+        f(m, "Eu disse a ela que você não ia contar a ninguém sobre a clínica. E não contou. Obrigada."),
+        "A conversa se perde em risos e brindes. Em algum momento, você nota que a sala inteira é feita de pessoas que se conhecem há muito tempo. E você, um hóspede de poucos dias, está ali entre elas.",
+        sis("Você conheceu a <b>doutora Marta</b>. Agora dá para falar com cada convidado da sala.", se=[{"flag": "sala_baile", "diferente": True}]),
+    ], destino_auto="baile_salao",
+       chegada={"conhece": ["marta", "amanda", "rafaela"], "flags": {"sala_baile": True}, "relacoes": {"marta": {"afeto": 4}, m: {"afeto": 3}}, "tempo": 10},
+       dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B6: Vovó abre o jardim ----------
+cena("baile_vovo", [
+    "A Vovó está na poltrona, com o xale nos joelhos e um sorriso de gato. Quando você chega, ela dá dois tapinhas no braço da poltrona, como quem chama um cachorro.",
+    f("vovo", "Meu bem, eu te entreguei uma carta, você me entregou outra. Estamos quites e ainda assim aqui. Isso é amizade."),
+    f("vovo", "Mas hoje eu quero uma coisa de você. Uma valsa. Há trinta anos ninguém me tira para dançar."),
+    f("thiago", "Eu não sei dançar muito bem."),
+    f("vovo", "Isso é o que todos dizem. Venha, menino. A música cuida do resto."),
+    "Ela se levanta com uma agilidade que não combina com o xale, e te estende a mão.",
+], opcoes=[
+    op("vovo_aceita", "Aceitar e conduzir a Vovó", "baile_vovo_valsa", efeitos={"relacoes": {"vovo": {"afeto": 6}}}),
+    op("vovo_confessa", "Confessar que não sabe dançar e pedir que ela conduza", "baile_vovo_valsa", efeitos={"relacoes": {"vovo": {"afeto": 8}}, "barras": {"sanidade": 2}}),
+], dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_vovo_valsa", [
+    "A Vovó te leva até o centro do salão, entre os casais, que abrem espaço sem ninguém pedir. A orquestra de ninguém começa uma valsa lenta.",
+    "Você pisa no pé dela duas vezes. Ela sorri nas duas.",
+    f("vovo", "Está dançando melhor do que o Jonathan, e olha que ele paga professora."),
+    "Passo a passo, a música te leva. Por um instante, o salão, as vozes e os risos viram só um redemoinho de luz quente. Você ri sem pensar.",
+    f("vovo", "Agora ouça, meu bem, que eu só falo uma vez. Esta casa tem muitas portas. A maioria é de ferro, algumas são de madeira. A que dá para o jardim, eu guardo comigo."),
+    f("vovo", "O jardim é onde esta casa respira. Hoje ele está aberto para quem eu quiser. E eu quero você."),
+    "A música acaba. Os casais aplaudem, sem saber direito o motivo. A Vovó tira do xale uma chave pequena de ferro, com uma folha de acanto no topo, e a coloca na sua mão.",
+    f("vovo", "Quando a noite acabar, você vai poder entrar. Mas lembre-se: o jardim guarda segredos de quem entra. Pergunte pouco e ouça muito."),
+    f("thiago", "A senhora é muito mais do que uma antiga moradora."),
+    f("vovo", "Todos nós somos, querido. Todos nós."),
+    sis("A Vovó entregou a você a <b>chave do jardim</b>. O jardim será aberto depois desta noite, no próximo capítulo."),
+], destino_auto="baile_salao",
+   chegada={"flags": {"vovo_baile": True, "jardim_aberto": True}, "relacoes": {"vovo": {"afeto": 6}}, "barras": {"sanidade": 3}, "tempo": 12},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B7: Senhor Pálido ----------
+cena("baile_palido", None, tipo="condicional",
+     dados={"flag": "pal_estado", "casos": {"livro": "baile_palido_tem", "concluido": "baile_palido_tem"},
+            "padrao": "baile_palido_novo", "raiz": True})
+
+cena("baile_palido_novo", [
+    "O Senhor Pálido lê num canto, a poucos centímetros do fogo, sem demonstrar calor. Quando você se aproxima, ele fecha o livro com um estalo seco.",
+    f("nosferatu", "Thiago. Fico feliz que tenha vindo. Eu raramente sou procurado nos bailes."),
+    f("thiago", "Eu entreguei o seu convite."),
+    f("nosferatu", "E eu o recebi. É raro alguém lembrar de ser educado com os velhos."),
+    f("nosferatu", "Esta noite eu me despeço do hotel. Os velhos devem partir antes que os jovens percam a paciência. Mas, antes, quero deixar algo com você."),
+    "Ele empurra com as pontas dos dedos um livro de capa de couro escuro, letras douradas e uma fita vermelha no meio.",
+    f("nosferatu", "Magia. Não a dos palcos. A outra, que dá trabalho e não perdoa quem erra. Leia à noite, uma parte por vez. O livro cobra o tempo de quem o lê."),
+    f("thiago", "Por que o senhor me dá isso?"),
+    f("nosferatu", "Porque você parece ter medo só do que merece. É um bom começo para quem vai precisar de coragem."),
+    item("livro_palido"),
+    sis("Missão: <b>O Livro do Senhor Pálido</b>. Leia o livro no quarto, antes de dormir. O Senhor Pálido não vai mais aparecer depois desta noite."),
+], destino_auto="baile_salao",
+   chegada={"flags": {"pal_estado": "livro", "livro_n": 0, "pal_baile": True, "pal_some": True}, "relacoes": {"nosferatu": {"afeto": 6}},
+            "marcadores": [{"area": "suite14", "texto": "Ler o livro (5 noites)"}], "barras": {"sanidade": 1}, "tempo": 8},
+   dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_palido_tem", [
+    "O Senhor Pálido lê num canto, a poucos centímetros do fogo. Quando você chega, ele fecha o livro com um estalo seco e sorri, pela primeira vez, com todos os dentes.",
+    f("nosferatu", "Thiago. O livro que eu lhe dei: ainda lê, ou já terminou?"),
+    n("“Ainda estou lendo.”", se={"flag": "pal_estado", "valor": "livro"}),
+    n("“Terminei.”", se={"flag": "pal_estado", "valor": "concluido"}),
+    f("nosferatu", "Então guarde-o com carinho. Não é um livro para ser lido sem pressa, nem para ser esquecido numa gaveta."),
+    f("nosferatu", "Esta noite eu me despeço do hotel. Os velhos devem partir antes que os jovens percam a paciência."),
+    f("nosferatu", "Obrigado pela educação. Poucos têm. Quando precisar de coragem, lembre-se de que alguém acreditou em você."),
+    "Ele faz uma pequena reverência, abre o livro outra vez e volta à leitura, como quem encerra uma conversa.",
+], destino_auto="baile_salao",
+   chegada={"flags": {"pal_baile": True, "pal_some": True}, "relacoes": {"nosferatu": {"afeto": 4}}, "barras": {"sanidade": 2}, "tempo": 6},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B8: Homem das Faixas — a luva perdida ----------
+cena("baile_invisivel", [
+    "O Homem das Faixas gira a taça entre dedos cobertos de luvas. Parece sorrir por baixo das faixas, embora você não possa ver nada ali.",
+    f("homem_invisivel", "Thiago! O entregador de convites. Veio brindar comigo ou me importunar?"),
+    f("thiago", "Eu vim cumprimentar."),
+    f("homem_invisivel", "Cumprimento aceito. E já que está aqui, tenho um pequeno problema. Perdi a luva esquerda. Foi na festa. Aposto que alguém a tomou emprestada sem pedir."),
+    f("homem_invisivel", "Sem ela, as pessoas veem coisas que não precisam ver. E eu não gosto de ser visto, entende?"),
+    f("thiago", "Onde o senhor a perdeu?"),
+    f("homem_invisivel", "Perto de onde a música não vem de ninguém. É tudo o que lembro."),
+    pens("Perto de onde a música não vem de ninguém. A orquestra sem músicos."),
+], opcoes=[
+    op("inv_orquestra", "Procurar perto da orquestra", "baile_inv_achou"),
+    op("inv_bufe", "Procurar perto do bufê", "baile_inv_errou"),
+    op("inv_cortina", "Procurar atrás das cortinas de veludo", "baile_inv_errou"),
+    op("inv_recusa", "Dizer que vai pensar no assunto", "baile_salao", efeitos={"flags": {"inv_baile": True}, "tempo": 2}),
+], dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_inv_errou", [
+    "Você procura com a atenção de quem acha que está sendo espiado. Debaixo de uma mesa, atrás de uma cortina, entre duas taças: nada.",
+    "Quando se levanta, tem a sensação de que alguém, atrás de você, deu uma risadinha. Ninguém está lá.",
+    pens("Aqui não. Ele disse: perto de onde a música não vem de ninguém."),
+], destino_auto="baile_invisivel", chegada={"barras": {"sanidade": -2}, "tempo": 4}, dados={"raiz": True}, fundo="salao_festas")
+
+cena("baile_inv_achou", [
+    "Você se aproxima da orquestra, onde as cadeiras vazias estão dispostas em semicírculo, os instrumentos tocando sozinhos. No chão, sob uma cadeira de violoncelo, algo se mexe.",
+    "É uma luva de couro branco, de dedos compridos, que se contorce devagar como um bicho acordando. Quando você a pega, ela fecha os dedos em volta do seu pulso, por um segundo, e depois relaxa, inofensiva.",
+    pens("Uma luva que se mexe sozinha. Deve ser coisa de ventilação."),
+    "Você a leva de volta. O Homem das Faixas a pega e calça com um movimento tão rápido que você mal acompanha.",
+    f("homem_invisivel", "Perfeito. Sabia que você seria o primeiro a perceber. Eu pago o que devo, e cobro o que me devem."),
+    f("homem_invisivel", "Fique com um favor meu, hóspede. Um dia vai precisar."),
+    "Ele ergue a taça numa saudação, e a taça esvazia sozinha.",
+    sis("O Homem das Faixas <b>deve um favor</b> a você. Isso poderá ser cobrado no próximo capítulo."),
+], destino_auto="baile_salao",
+   chegada={"flags": {"inv_baile": True, "inv_deve_favor": True}, "somar": {"fragmentos": 1}, "relacoes": {"homem_invisivel": {"afeto": 8}}, "barras": {"sanidade": -1}, "tempo": 8},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B9: Arthur ----------
+cena("baile_arthur", [
+    "Arthur está de pé, junto à lareira, com o caderno cheio de anotações apertado contra o peito, e um copo de água que ele não lembra de beber.",
+    f("arthur", "Thiago! Eu estava te procurando. Sente aqui, ou melhor, escute aqui, que a música é alta."),
+    f("arthur", "Anotei a noite inteira. Primeiro: o Conde disse que fundou isto há três mil anos. Ninguém riu. Nenhuma única pessoa."),
+    f("arthur", "Segundo: o mordomo nunca pisca. Eu contei."),
+    f("arthur", "Terceiro: os instrumentos tocam sem músicos, e o que mais me incomoda, é que ninguém acha estranho."),
+    f("thiago", "E o que você acha que isso quer dizer?"),
+    f("arthur", "Quer dizer que eu não sei nada ainda. Mas quero saber. E eu preciso de uma pessoa de confiança que faça perguntas comigo."),
+    f("arthur", "Depois desta noite, as portas da casa vão mudar. Vem aí muita coisa, Thiago. Eu vou te procurar assim que o dia amanhecer."),
+    "Ele rasga uma folha do caderno, dobra duas vezes e a coloca na sua mão.",
+    sis("Arthur tem <b>várias missões</b> guardadas para você. Elas começam no próximo capítulo."),
+], destino_auto="baile_salao",
+   chegada={"flags": {"arthur_baile": True}, "relacoes": {"arthur": {"afeto": 6}}, "barras": {"sanidade": 1}, "tempo": 10},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B10: Macha e César ----------
+cena("baile_macha_cesar", [
+    "Perto do bufê, Macha, com o cabelo preso num rabo de cavalo apressado e uma jaqueta de couro por cima do vestido, empurra um bolinho para dentro da boca com uma expressão de quem foi arrastada.",
+    f("macha", "Thiago! Eu nunca vi você de colete. Dá um ar de professor de tango."),
+    f("thiago", "Foi presente da Louise."),
+    f("macha", "Fez bem. Quando a garagem abrir, as aulas de direção começam. Prepare a paciência. E um capacete."),
+    "Um rapaz baixo, de cabelos espetados, olhos inquietos e um paletó claramente emprestado, aparece do outro lado do bufê, sem tirar os olhos de um ponto distante no salão. É Mavis, dançando com um convidado qualquer.",
+    f("macha", "Esse é o César. Cuida do canil. Late mais do que os cachorros."),
+    f("cesar", "Eu não latio. Eu observo."),
+    f("cesar", "E você, o hóspede que anda de conversa com a Mavis, não é? Ouvi dizer."),
+    f("thiago", "Eu só ajudei com a festa."),
+    f("cesar", "Ajudou, é? Eu ajudo há anos. Ninguém me serve de testemunha."),
+    f("macha", "César. Respira."),
+    "Ele solta o ar entre os dentes, com uma cara de menino contrariado, e vira a taça de uma vez.",
+    f("cesar", "Eu estou respirando. Prazer, hóspede. Não faça nenhuma bobagem com ela."),
+], destino_auto="baile_salao",
+   chegada={"conhece": ["cesar"], "flags": {"macha_baile": True}, "relacoes": {"macha": {"afeto": 5}, "cesar": {"afeto": -2}}, "tempo": 8},
+   dados={"raiz": True}, fundo="salao_festas")
+
+# ---------- B11: o fim da noite ----------
+cena("baile_fim", [
+    "A noite avança. A música desacelera, as taças esvaziam e os convidados vão se espalhando, em grupos, pelos cantos do salão. Alguém apaga um lustre, depois outro.",
+    "No topo da escada, o Conde ergue a taça uma última vez. O Mordomo está ao lado dele, imóvel.",
+    f("conde", "Que a casa dure, e que os hóspedes durem nela. Boa noite a todos."),
+    "O Conde não olha para ninguém em particular, mas, quando a luz do último lustre bate no rosto dele, você tem certeza de que ele olhou para você.",
+    "Nas portas de vidro do fundo, o jardim espera: escuro, silencioso, com o cheiro de terra úmida e flores que você não reconhece. A chave de ferro pesa no seu bolso.",
+    pens("Eu cheguei aqui de passagem, com uma mala e um bilhete dourado. Agora estou de colete numa festa com gente que fundou castelos há três mil anos."),
+    pens("E eu não quero ir embora."),
+    "Você sobe devagar para a Suíte 14. No espelho, o rapaz de terno ainda parece alguém que foi convidado.",
+    sis("<b>FIM DO ATO 1.</b> O jardim está aberto para você. O <b>Ato 2</b> será o próximo capítulo. Seu progresso foi salvo, e você ainda pode explorar o hotel."),
+], destino_auto="hub_suite14",
+   chegada={"flags": {"ato1_concluido": True, "noite_livre": False, "lugar": "suite14"},
+            "ate": "07:00", "sono": True, "barras": {"cansaco": 100, "sanidade": 10, "vida": 10}},
+   dados={"raiz": True}, fundo="suite14")

@@ -53,7 +53,12 @@ const PERSONAGENS = {
   morte:    { nome: "A Criança", retrato: "img/retratos/morte.jpg" },
   // A Morte muda de forma: aqui aparece como jovem adulta (nome provisório, o jogador não sabe quem é).
   morte_jovem: { nome: "A Moça", retrato: "img/retratos/morte_jovem.jpg" },
-  aurora:   { nome: "Aurora",   retrato: "img/retratos/aurora.jpg" }
+  aurora:   { nome: "Aurora",   retrato: "img/retratos/aurora.jpg" },
+  // Baile da Fundação (sem retrato ainda)
+  conde:    { nome: "O Conde",  retrato: null },
+  mordomo:  { nome: "Mordomo",  retrato: null },
+  marta:    { nome: "Marta",    retrato: null },
+  cesar:    { nome: "César",    retrato: null }
 };
 
 // Como cada personagem aparece no painel "Social" (estado da relação).

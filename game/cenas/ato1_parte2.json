@@ -10301,33 +10301,16 @@
   },
   {
     "id": "baile_entrada",
-    "chegada": {
-      "flags": {
-        "baile_inicio": true
-      },
-      "tempo": 5
-    },
-    "narrativa": [
-      "O salão de festas brilha. Lustres, fitas, uma orquestra sem músicos visíveis. O som de passos e de risos vai tomando todo o ar.",
-      "Você respira fundo. Faz sentido que tudo comece e termine aqui.",
-      {
-        "estilo": "sistema",
-        "texto": "<b>FIM DO CAPÍTULO 1.</b> O jogo não quebrou: o <b>Baile da Fundação</b> será o próximo capítulo. Seu progresso foi salvo e você ainda pode explorar o hotel."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "Há uma história que você deixou passar: <b>a clínica e o paciente que fugiu</b>. Se quiser ver, vá aos Corredores e escolha “Voltar à clínica”. Depois, fique na Suíte 14 entre 19h e 21h.",
-        "se": {
-          "flag": "lag_clinica_feito",
-          "diferente": true
-        }
-      }
-    ],
     "dados": {
+      "flag": "vestido_estado",
+      "casos": {
+        "concluido": "baile_arrumar_louise"
+      },
+      "padrao": "baile_arrumar_jonathan",
       "raiz": true
     },
-    "destino_auto": "hub_salao_festas",
-    "fundo": "salao_festas"
+    "fundo": "salao_festas",
+    "tipo": "condicional"
   },
   {
     "id": "suspeita_ataque",
@@ -10461,6 +10444,1463 @@
       {
         "estilo": "sistema",
         "texto": "Você foi atacado porque a <b>Suspeita chegou a 100</b>. Ela voltou para 50, mas perdeu-se o resto do dia. Tome banho, coma e evite conhecer gente demais de uma vez."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "suite14"
+  },
+  {
+    "id": "baile_arrumar_louise",
+    "chegada": {
+      "flags": {
+        "baile_inicio": true,
+        "noite_livre": true,
+        "lugar": "salao_festas",
+        "traje_baile": "louise"
+      },
+      "tempo": 40,
+      "relacoes": {
+        "louise": {
+          "afeto": 8
+        },
+        "gabriel": {
+          "afeto": 3
+        }
+      },
+      "barras": {
+        "sanidade": 4
+      }
+    },
+    "narrativa": [
+      "Na hora do baile você abre o armário da suíte e encontra o que já esperava: nenhum terno, nada além de duas camisas amassadas e o casaco do dia em que chegou.",
+      "Alguém bate à porta, duas vezes, num ritmo alegre. É Louise, de braços cheios, com Gabriel atrás dela, tentando carregar uma caixa e uma sapateira ao mesmo tempo.",
+      {
+        "quem": "louise",
+        "texto": "Jovem! O Gabriel me contou que você não tem o que vestir. Isso é um crime, e eu não deixo crime acontecer em noite de baile."
+      },
+      {
+        "quem": "gabriel",
+        "texto": "Ela passou duas horas revirando as nossas malas."
+      },
+      {
+        "quem": "louise",
+        "texto": "Duas horas bem gastas. Tire essa camisa. Não, tire. Eu já vi gente nua, meu bem."
+      },
+      "Em dez minutos você está dentro de uma camisa de linho branco, um colete azul-noite e uma gravata que Louise amarra duas vezes, desamarra e amarra de novo, com a língua entre os dentes.",
+      "Ela dá um passo para trás e te olha de cima a baixo. Depois bate palmas, sozinha.",
+      {
+        "quem": "louise",
+        "texto": "Gabriel. Olhe. Eu disse que ele tinha o rosto de capa de revista."
+      },
+      {
+        "quem": "gabriel",
+        "texto": "Você está bem, rapaz. De verdade."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu me sinto fantasiado."
+      },
+      {
+        "quem": "louise",
+        "texto": "Todo mundo se sente, meu bem. A diferença é que você está fantasiado de alguém que se veste bem."
+      },
+      "No espelho do armário, pela primeira vez desde que chegou ao hotel, você não parece um hóspede perdido. Parece alguém que foi convidado.",
+      {
+        "estilo": "sistema",
+        "texto": "Você está pronto para o <b>Baile da Fundação</b>. Daqui em diante, a noite é livre: as regras dos corredores não valem hoje."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_chegada",
+    "fundo": "suite14"
+  },
+  {
+    "id": "baile_arrumar_jonathan",
+    "chegada": {
+      "flags": {
+        "baile_inicio": true,
+        "noite_livre": true,
+        "lugar": "salao_festas",
+        "traje_baile": "jonathan"
+      },
+      "tempo": 40,
+      "relacoes": {
+        "jonathan": {
+          "afeto": 4
+        }
+      },
+      "barras": {
+        "sanidade": -2
+      }
+    },
+    "narrativa": [
+      "Na hora do baile você abre o armário da suíte e encontra o que já esperava: nenhum terno, nada além de duas camisas amassadas e o casaco do dia em que chegou.",
+      "Alguém bate à porta com impaciência. É Jonathan, com um cabide pendurado no braço e uma expressão de quem faz um grande favor.",
+      {
+        "quem": "jonathan",
+        "texto": "Não me agradeça. Eu não faço isso por bondade, faço porque o Conde odeia hóspede malvestido na recepção."
+      },
+      "É um terno de veludo escuro, de corte antigo, com botões de osso. Cheira a naftalina e a um perfume que ninguém usa mais.",
+      {
+        "quem": "thiago",
+        "texto": "De quem era?"
+      },
+      {
+        "quem": "jonathan",
+        "texto": "De um hóspede que não voltou para buscar. Vista logo."
+      },
+      "O terno serve como se tivesse sido feito para você. Isso, por alguma razão, é pior do que se não servisse.",
+      {
+        "quem": "jonathan",
+        "texto": "Pronto. Parece quase um de nós."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está pronto para o <b>Baile da Fundação</b>. Daqui em diante, a noite é livre: as regras dos corredores não valem hoje."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_chegada",
+    "fundo": "suite14"
+  },
+  {
+    "id": "baile_chegada",
+    "chegada": {
+      "conhece": [
+        "conde"
+      ],
+      "flags": {
+        "conde_visto": true
+      },
+      "barras": {
+        "sanidade": -2
+      },
+      "tempo": 8
+    },
+    "narrativa": [
+      "O salão de festas já não se parece com aquele que você conheceu. Os panos caíram dos lustres, e cada um deles espalha uma luz quente sobre o piso quadriculado, que agora brilha como água escura.",
+      {
+        "texto": "Fitas de cetim, confetes e luzes coloridas dão ao salão um ar alegre e quase infantil.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "alegre"
+        }
+      },
+      {
+        "texto": "Veludo, taças de cristal e velas altas: tudo no salão parece elegante a ponto de intimidar.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "elegante"
+        }
+      },
+      {
+        "texto": "Candelabros, flores negras e sombras compridas deixam o salão com o ar de uma catedral que decidiu dar uma festa.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "gotico"
+        }
+      },
+      {
+        "texto": "Retratos antigos, bandeirolas e miniaturas das torres: o salão parece um museu que aprendeu a dançar.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "historico"
+        }
+      },
+      {
+        "texto": "Globos, sinos e fumaça: o salão tem uma estranheza que dá vontade de olhar duas vezes.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "estranho"
+        }
+      },
+      {
+        "texto": "O salão é um pouco de tudo ao mesmo tempo, e por isso mesmo é inesquecível.",
+        "se": {
+          "flag": "decoracao_estilo",
+          "valor": "improvisado"
+        }
+      },
+      "Uma orquestra toca num canto, e você leva um tempo para perceber o que há de errado: não há músicos. Só instrumentos, e o som vindo deles.",
+      "Pessoas de todos os tipos giram pelo salão: casais elegantes, grupos de risos altos, figuras altas demais ou baixas demais, todas bem vestidas. Você se sente, ao mesmo tempo, o mais comum e o mais notado de todos.",
+      "Um silêncio desce sobre a sala. No topo da escada de mármore, um homem alto, de cabelos escuros e pele muito clara, ergue uma taça. Ao lado dele, parada como uma estátua de ferro, uma figura enorme de ombros largos e cicatrizes que parecem costuras.",
+      {
+        "quem": "jonathan",
+        "texto": "Esse é o Conde, o dono de tudo isto. Não encare."
+      },
+      {
+        "quem": "conde",
+        "texto": "Boa noite. Dizem que cada casa conta a sua história no dia do aniversário. A minha é curta."
+      },
+      {
+        "quem": "conde",
+        "texto": "Quando fundei esta fortaleza, não havia estrada, nem hotel, nem nome. Havia pedra, fome e uma promessa. Há quase três mil anos."
+      },
+      "Risos educados. Alguém bate palmas. Você olha à sua volta e percebe que ninguém acha graça de verdade. Eles acham que é verdade.",
+      {
+        "quem": "conde",
+        "texto": "Esta casa abriga todos os que precisam de abrigo, desde o primeiro dia. E hoje a casa convida todos vocês a lembrarem disso. Divirtam-se."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "Três mil anos? Ele não parece ter mais de quarenta."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "É uma brincadeira de família. O fundador que o hotel faz questão de manter vivo na lenda. Só pode ser."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "Mas ele falou como quem estava lá."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_salao",
+    "narrativa": [
+      "A festa gira à sua volta: valsas, taças, conversas em vozes baixas. A noite ainda é longa.",
+      {
+        "estilo": "sistema",
+        "texto": "Você pode conversar com quem quiser. Para o fim da noite chegar, é preciso falar com <b>Mavis</b>, entrar na <b>sala reservada</b> e falar com a <b>Vovó</b>.",
+        "se": [
+          {
+            "flag": "sala_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "texto": "Jonathan acena de longe, chamando você para a sala reservada, atrás de uma cortina de veludo.",
+        "se": [
+          {
+            "flag": "sala_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "texto": "As portas de vidro do fundo do salão dão para um jardim escuro e fechado. A Vovó sabe como abri-las.",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "vovo_baile",
+            "diferente": true
+          }
+        ]
+      }
+    ],
+    "dados": {
+      "hub": true,
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "baile_o_conde",
+        "texto": "Tentar se aproximar do Conde",
+        "destino": "baile_conde_barrado",
+        "se": [
+          {
+            "flag": "conde_tentou",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_mavis",
+        "texto": "Procurar Mavis",
+        "destino": "baile_mavis",
+        "se": [
+          {
+            "flag": "mavis_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_sala",
+        "texto": "Seguir Jonathan até a sala reservada",
+        "destino": "baile_sala",
+        "se": [
+          {
+            "flag": "sala_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_vovo",
+        "texto": "Falar com a Vovó",
+        "destino": "baile_vovo",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "vovo_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_palido",
+        "texto": "Falar com o Senhor Pálido",
+        "destino": "baile_palido",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "pal_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_inv",
+        "texto": "Falar com o Homem das Faixas",
+        "destino": "baile_invisivel",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "inv_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_arthur",
+        "texto": "Falar com Arthur",
+        "destino": "baile_arthur",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "arthur_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_macha",
+        "texto": "Conversar com Macha e com o rapaz de olhar inquieto",
+        "destino": "baile_macha_cesar",
+        "se": [
+          {
+            "flag": "macha_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_bufe",
+        "texto": "Passar pelo bufê",
+        "destino": "baile_bufe",
+        "se": [
+          {
+            "flag": "bufe_baile",
+            "diferente": true
+          }
+        ]
+      },
+      {
+        "id": "baile_o_fim",
+        "texto": "Esperar o fim da noite",
+        "destino": "baile_fim",
+        "se": [
+          {
+            "flag": "sala_baile"
+          },
+          {
+            "flag": "mavis_baile"
+          },
+          {
+            "flag": "vovo_baile"
+          }
+        ]
+      }
+    ],
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_bufe",
+    "chegada": {
+      "barras": {
+        "fome": 30
+      },
+      "flags": {
+        "bufe_baile": true
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "O bufê tem mais comida do que o refeitório inteiro: pães quentes, queijos, frutas, bolinhos de espinafre e algo vermelho que ninguém sabe o que é. Você come devagar, para não parecer esfomeado.",
+      {
+        "estilo": "pensamento",
+        "texto": "Pelo menos hoje não vou desmaiar de fome."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_conde_barrado",
+    "chegada": {
+      "conhece": [
+        "mordomo"
+      ],
+      "flags": {
+        "conde_tentou": true
+      },
+      "relacoes": {
+        "mordomo": {
+          "afeto": -5
+        }
+      },
+      "barras": {
+        "sanidade": -3,
+        "suspeita": 5
+      },
+      "tempo": 6
+    },
+    "narrativa": [
+      "Você abre caminho entre casais e bandejas, de olho no topo da escada. O Conde conversa com alguém de máscara, de costas para você. Faltam poucos passos.",
+      "Então uma sombra cobre o chão à sua frente. A figura enorme de cicatrizes se coloca entre você e a escada, sem pressa nenhuma, como quem fecha uma porta.",
+      {
+        "quem": "mordomo",
+        "texto": "O Conde não recebe hóspedes durante a recepção, senhor Thiago. Aproveite o baile."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu só queria agradecer o convite."
+      },
+      {
+        "quem": "mordomo",
+        "texto": "O convite foi agradecido por quem o enviou. Boa noite."
+      },
+      "A voz é baixa, educada, sem uma gota de ameaça, e é pior que qualquer ameaça. Você nota que as costuras no pescoço dele não são enfeite.",
+      "Por cima do ombro do homem, o Conde vira o rosto e olha você, por um segundo. Sorri de leve. Levanta a taça, quase imperceptível, e volta à conversa.",
+      {
+        "estilo": "pensamento",
+        "texto": "Ele sabia que eu estava ali. Ele sabe o meu nome."
+      },
+      {
+        "quem": "mordomo",
+        "texto": "Ele já sabe quem o senhor é. É por isso que eu fico aqui."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_mavis",
+    "narrativa": [
+      "Você a encontra no fim do salão, junto a uma janela alta. Mavis está de vestido escuro, com os cabelos presos, e segura uma taça que não bebeu.",
+      {
+        "texto": "Quando te vê, o rosto dela se abre num sorriso de verdade. Ela olha ao redor do salão e depois para você.",
+        "se": {
+          "flag": "mavis_estado",
+          "valor": "concluida"
+        }
+      },
+      {
+        "quem": "mavis",
+        "texto": "Ficou bonito, não é? Eu passei duas semanas nisso. E você ajudou, Thiago, mesmo sem acertar a lista."
+      },
+      {
+        "texto": "Ela te cumprimenta com um aceno educado, mas se mantém um passo afastada. O salão parece ter sido decorado por outra pessoa, e ela não gosta de admitir.",
+        "se": {
+          "flag": "mavis_estado",
+          "diferente": "concluida"
+        }
+      },
+      {
+        "quem": "mavis",
+        "texto": "Você viu o Conde lá em cima? Ele costuma só aparecer uma vez por ano. Hoje é a noite dele."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Ele... fala como se tivesse fundado o castelo há três mil anos."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Ele gosta de contar assim. É a história da família."
+      },
+      "Ela olha para o piso brilhante. O sorriso diminui, sem sumir.",
+      {
+        "quem": "mavis",
+        "texto": "Este baile também é... pesado para mim. Hoje é a noite em que a gente lembra de quem esteve aqui. Minha mãe morreu quando eu era pequena."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Ninguém me conta como foi. Não teve velório. Não teve túmulo. O Conde chama de 'a noite em que a casa ficou em silêncio' e muda de assunto."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "Sem velório. Sem túmulo."
+      },
+      "Ela te olha, esperando uma reação."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "mavis_b_pergunta",
+        "texto": "“Como foi? O que aconteceu naquela noite?”",
+        "destino": "baile_mavis_insistiu"
+      },
+      {
+        "id": "mavis_b_silencio",
+        "texto": "Ficar ao lado dela, em silêncio",
+        "destino": "baile_mavis_silencio"
+      }
+    ],
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_mavis_insistiu",
+    "chegada": {
+      "flags": {
+        "mavis_baile": true,
+        "mavis_mae": "insistiu"
+      },
+      "relacoes": {
+        "mavis": {
+          "afeto": -5
+        }
+      },
+      "barras": {
+        "sanidade": -2
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      {
+        "quem": "thiago",
+        "texto": "Mas como foi? Alguém tem que saber. Uma pessoa não some sem..."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Thiago."
+      },
+      "A taça treme na mão dela. Mavis olha para você como olhou na primeira vez em que entrou na biblioteca com os braços cheios de papéis: com pressa de que algo acabasse.",
+      {
+        "quem": "mavis",
+        "texto": "Eu já perguntei. A vida inteira. Se eu quisesse um interrogatório, eu falava com o Jonathan."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Obrigada pela conversa. Eu preciso ver o meu pai."
+      },
+      "Ela sai entre os casais, deixando a taça intacta sobre o parapeito."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_mavis_silencio",
+    "chegada": {
+      "flags": {
+        "mavis_baile": true,
+        "mavis_mae": "silencio"
+      },
+      "relacoes": {
+        "mavis": {
+          "afeto": 10
+        }
+      },
+      "barras": {
+        "sanidade": 2
+      },
+      "tempo": 8
+    },
+    "narrativa": [
+      "Você não pergunta nada. Fica ali, ao lado dela, olhando para a mesma janela. A música muda de valsa. Os casais passam e voltam.",
+      "Depois de um tempo, ela encosta o ombro no seu, de leve, como quem testa se o chão aguenta.",
+      {
+        "quem": "mavis",
+        "texto": "Obrigada por não perguntar."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Às vezes eu sinto que ela ainda está aqui. Nos corredores, de noite. Quando acordo antes da hora e ouço uma música que ninguém mais ouve."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Eu nunca contei isso a ninguém."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "Uma música que ninguém mais ouve."
+      },
+      "Você sente a cabeça pesar, como se uma peça estivesse prestes a encaixar. Mas não encaixa. Ainda não.",
+      {
+        "quem": "mavis",
+        "texto": "Venha. Eu te apresento o doce que ninguém come e todo mundo elogia."
+      },
+      "Ela ri baixo, enxugando os olhos com o dorso da mão, e te leva de volta ao salão."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_sala",
+    "chegada": {
+      "conhece": [
+        "viviane"
+      ],
+      "relacoes": {
+        "jehan": {
+          "afeto": 3
+        },
+        "viviane": {
+          "afeto": 4
+        }
+      },
+      "barras": {
+        "sanidade": -2
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "Jonathan afasta a cortina de veludo e faz um gesto de garçom de filme. Atrás dela há uma sala menor, de lareira acesa e poltronas fundas, onde o barulho do baile chega abafado.",
+      {
+        "quem": "jonathan",
+        "texto": "Aqui ficam os convidados que importam. E os que eu não queria deixar do lado de fora, que é o seu caso."
+      },
+      "Você reconhece quase todos. O Homem das Faixas, de óculos escuros e chapéu, brinca com uma taça que ninguém vê esvaziar. A Vovó está numa poltrona, com um xale sobre os joelhos. O Senhor Pálido lê num canto, ignorando a festa. Arthur, de pé junto à lareira, anota alguma coisa num caderno.",
+      "Gabriel e Louise conversam com o casal que ocupa o sofá: Jehan, de camisa branca, e a mulher que ri com ele, luminosa de um jeito difícil de explicar, como se os cabelos dela pegassem a luz errada.",
+      {
+        "quem": "jehan",
+        "texto": "Thiago! Venha. Quero que conheça a minha esposa. Viviane, este é o rapaz de quem eu falei."
+      },
+      {
+        "quem": "viviane",
+        "texto": "O que mais faz perguntas no bar e menos bebe. Prazer."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Prazer. Ele fala bem de você."
+      },
+      {
+        "quem": "viviane",
+        "texto": "Ele fala bem de todo mundo depois do terceiro copo. Já de mim, fala bem desde o primeiro."
+      },
+      {
+        "quem": "jehan",
+        "texto": "Ela acha que eu não percebo quando ela me elogia de brincadeira."
+      },
+      "Gabriel levanta a taça na sua direção, e Louise manda um beijo no ar. Você devolve com um aceno envergonhado.",
+      "Atrás de você, a cortina se move outra vez. Mais três pessoas entram: uma mulher de olhar sério, acompanhada de duas moças tão parecidas que só uma coisa as separa, o jeito de ficar de pé."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_sala_med",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_sala_med",
+    "tipo": "condicional",
+    "dados": {
+      "flag": "medica",
+      "casos": {
+        "amanda": "baile_sala_med_amanda",
+        "rafaela": "baile_sala_med_rafaela"
+      },
+      "padrao": "baile_sala_med_amanda",
+      "raiz": true
+    }
+  },
+  {
+    "id": "baile_sala_med_amanda",
+    "chegada": {
+      "conhece": [
+        "marta",
+        "amanda",
+        "rafaela"
+      ],
+      "flags": {
+        "sala_baile": true
+      },
+      "relacoes": {
+        "marta": {
+          "afeto": 4
+        },
+        "amanda": {
+          "afeto": 3
+        }
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      {
+        "quem": "jonathan",
+        "texto": "A doutora Marta, chefe da clínica, e as duas filhas. Uma delas você já conhece."
+      },
+      {
+        "quem": "marta",
+        "texto": "Doutora Marta. Quem é esse jovem, Amanda?"
+      },
+      {
+        "quem": "amanda",
+        "texto": "É o hóspede que eu atendi, mãe. O Thiago."
+      },
+      {
+        "quem": "marta",
+        "texto": "O das feridas misteriosas. Prazer. Esta aqui é Rafaela, minha outra filha."
+      },
+      {
+        "quem": "rafaela",
+        "texto": "Mãe fala de você como de um caso de estudo. Não leve a mal."
+      },
+      {
+        "texto": "A doutora Marta junta as mãos e te olha por um instante mais longo do que o educado.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "venceu"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube que você ajudou o Heitor. Ele voltou para a cama sem se machucar mais do que o necessário. Foi um favor que a clínica não esquece.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "venceu"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube que você foi ao encontro do Heitor naquela noite e ajudou a trazê-lo de volta. Não era sua obrigação.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "lutou"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube também que você levou comida ao quarto do fim do corredor. Ele partiu em paz. Isso importa mais do que parece.",
+        "se": [
+          {
+            "flag": "morte_estado",
+            "valor": "concluida"
+          }
+        ]
+      },
+      {
+        "quem": "amanda",
+        "texto": "Eu disse a ela que você não ia contar a ninguém sobre a clínica. E não contou. Obrigada."
+      },
+      "A conversa se perde em risos e brindes. Em algum momento, você nota que a sala inteira é feita de pessoas que se conhecem há muito tempo. E você, um hóspede de poucos dias, está ali entre elas.",
+      {
+        "estilo": "sistema",
+        "texto": "Você conheceu a <b>doutora Marta</b>. Agora dá para falar com cada convidado da sala.",
+        "se": [
+          {
+            "flag": "sala_baile",
+            "diferente": true
+          }
+        ]
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_sala_med_rafaela",
+    "chegada": {
+      "conhece": [
+        "marta",
+        "amanda",
+        "rafaela"
+      ],
+      "flags": {
+        "sala_baile": true
+      },
+      "relacoes": {
+        "marta": {
+          "afeto": 4
+        },
+        "rafaela": {
+          "afeto": 3
+        }
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      {
+        "quem": "jonathan",
+        "texto": "A doutora Marta, chefe da clínica, e as duas filhas. Uma delas você já conhece."
+      },
+      {
+        "quem": "marta",
+        "texto": "Doutora Marta. Quem é esse jovem, Rafaela?"
+      },
+      {
+        "quem": "rafaela",
+        "texto": "É o hóspede que eu atendi, mãe. O Thiago."
+      },
+      {
+        "quem": "marta",
+        "texto": "O das feridas misteriosas. Prazer. Esta aqui é Amanda, minha outra filha."
+      },
+      {
+        "quem": "amanda",
+        "texto": "Mãe fala de você como de um caso de estudo. Não leve a mal."
+      },
+      {
+        "texto": "A doutora Marta junta as mãos e te olha por um instante mais longo do que o educado.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "venceu"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube que você ajudou o Heitor. Ele voltou para a cama sem se machucar mais do que o necessário. Foi um favor que a clínica não esquece.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "venceu"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube que você foi ao encontro do Heitor naquela noite e ajudou a trazê-lo de volta. Não era sua obrigação.",
+        "se": [
+          {
+            "flag": "lag_estado",
+            "valor": "lutou"
+          }
+        ]
+      },
+      {
+        "quem": "marta",
+        "texto": "Soube também que você levou comida ao quarto do fim do corredor. Ele partiu em paz. Isso importa mais do que parece.",
+        "se": [
+          {
+            "flag": "morte_estado",
+            "valor": "concluida"
+          }
+        ]
+      },
+      {
+        "quem": "rafaela",
+        "texto": "Eu disse a ela que você não ia contar a ninguém sobre a clínica. E não contou. Obrigada."
+      },
+      "A conversa se perde em risos e brindes. Em algum momento, você nota que a sala inteira é feita de pessoas que se conhecem há muito tempo. E você, um hóspede de poucos dias, está ali entre elas.",
+      {
+        "estilo": "sistema",
+        "texto": "Você conheceu a <b>doutora Marta</b>. Agora dá para falar com cada convidado da sala.",
+        "se": [
+          {
+            "flag": "sala_baile",
+            "diferente": true
+          }
+        ]
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_vovo",
+    "narrativa": [
+      "A Vovó está na poltrona, com o xale nos joelhos e um sorriso de gato. Quando você chega, ela dá dois tapinhas no braço da poltrona, como quem chama um cachorro.",
+      {
+        "quem": "vovo",
+        "texto": "Meu bem, eu te entreguei uma carta, você me entregou outra. Estamos quites e ainda assim aqui. Isso é amizade."
+      },
+      {
+        "quem": "vovo",
+        "texto": "Mas hoje eu quero uma coisa de você. Uma valsa. Há trinta anos ninguém me tira para dançar."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu não sei dançar muito bem."
+      },
+      {
+        "quem": "vovo",
+        "texto": "Isso é o que todos dizem. Venha, menino. A música cuida do resto."
+      },
+      "Ela se levanta com uma agilidade que não combina com o xale, e te estende a mão."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "vovo_aceita",
+        "texto": "Aceitar e conduzir a Vovó",
+        "destino": "baile_vovo_valsa",
+        "efeitos": {
+          "relacoes": {
+            "vovo": {
+              "afeto": 6
+            }
+          }
+        }
+      },
+      {
+        "id": "vovo_confessa",
+        "texto": "Confessar que não sabe dançar e pedir que ela conduza",
+        "destino": "baile_vovo_valsa",
+        "efeitos": {
+          "relacoes": {
+            "vovo": {
+              "afeto": 8
+            }
+          },
+          "barras": {
+            "sanidade": 2
+          }
+        }
+      }
+    ],
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_vovo_valsa",
+    "chegada": {
+      "flags": {
+        "vovo_baile": true,
+        "jardim_aberto": true
+      },
+      "relacoes": {
+        "vovo": {
+          "afeto": 6
+        }
+      },
+      "barras": {
+        "sanidade": 3
+      },
+      "tempo": 12
+    },
+    "narrativa": [
+      "A Vovó te leva até o centro do salão, entre os casais, que abrem espaço sem ninguém pedir. A orquestra de ninguém começa uma valsa lenta.",
+      "Você pisa no pé dela duas vezes. Ela sorri nas duas.",
+      {
+        "quem": "vovo",
+        "texto": "Está dançando melhor do que o Jonathan, e olha que ele paga professora."
+      },
+      "Passo a passo, a música te leva. Por um instante, o salão, as vozes e os risos viram só um redemoinho de luz quente. Você ri sem pensar.",
+      {
+        "quem": "vovo",
+        "texto": "Agora ouça, meu bem, que eu só falo uma vez. Esta casa tem muitas portas. A maioria é de ferro, algumas são de madeira. A que dá para o jardim, eu guardo comigo."
+      },
+      {
+        "quem": "vovo",
+        "texto": "O jardim é onde esta casa respira. Hoje ele está aberto para quem eu quiser. E eu quero você."
+      },
+      "A música acaba. Os casais aplaudem, sem saber direito o motivo. A Vovó tira do xale uma chave pequena de ferro, com uma folha de acanto no topo, e a coloca na sua mão.",
+      {
+        "quem": "vovo",
+        "texto": "Quando a noite acabar, você vai poder entrar. Mas lembre-se: o jardim guarda segredos de quem entra. Pergunte pouco e ouça muito."
+      },
+      {
+        "quem": "thiago",
+        "texto": "A senhora é muito mais do que uma antiga moradora."
+      },
+      {
+        "quem": "vovo",
+        "texto": "Todos nós somos, querido. Todos nós."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "A Vovó entregou a você a <b>chave do jardim</b>. O jardim será aberto depois desta noite, no próximo capítulo."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_palido",
+    "tipo": "condicional",
+    "dados": {
+      "flag": "pal_estado",
+      "casos": {
+        "livro": "baile_palido_tem",
+        "concluido": "baile_palido_tem"
+      },
+      "padrao": "baile_palido_novo",
+      "raiz": true
+    }
+  },
+  {
+    "id": "baile_palido_novo",
+    "chegada": {
+      "flags": {
+        "pal_estado": "livro",
+        "livro_n": 0,
+        "pal_baile": true,
+        "pal_some": true
+      },
+      "relacoes": {
+        "nosferatu": {
+          "afeto": 6
+        }
+      },
+      "marcadores": [
+        {
+          "area": "suite14",
+          "texto": "Ler o livro (5 noites)"
+        }
+      ],
+      "barras": {
+        "sanidade": 1
+      },
+      "tempo": 8
+    },
+    "narrativa": [
+      "O Senhor Pálido lê num canto, a poucos centímetros do fogo, sem demonstrar calor. Quando você se aproxima, ele fecha o livro com um estalo seco.",
+      {
+        "quem": "nosferatu",
+        "texto": "Thiago. Fico feliz que tenha vindo. Eu raramente sou procurado nos bailes."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu entreguei o seu convite."
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "E eu o recebi. É raro alguém lembrar de ser educado com os velhos."
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Esta noite eu me despeço do hotel. Os velhos devem partir antes que os jovens percam a paciência. Mas, antes, quero deixar algo com você."
+      },
+      "Ele empurra com as pontas dos dedos um livro de capa de couro escuro, letras douradas e uma fita vermelha no meio.",
+      {
+        "quem": "nosferatu",
+        "texto": "Magia. Não a dos palcos. A outra, que dá trabalho e não perdoa quem erra. Leia à noite, uma parte por vez. O livro cobra o tempo de quem o lê."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Por que o senhor me dá isso?"
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Porque você parece ter medo só do que merece. É um bom começo para quem vai precisar de coragem."
+      },
+      {
+        "item": "livro_palido"
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Missão: <b>O Livro do Senhor Pálido</b>. Leia o livro no quarto, antes de dormir. O Senhor Pálido não vai mais aparecer depois desta noite."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_palido_tem",
+    "chegada": {
+      "flags": {
+        "pal_baile": true,
+        "pal_some": true
+      },
+      "relacoes": {
+        "nosferatu": {
+          "afeto": 4
+        }
+      },
+      "barras": {
+        "sanidade": 2
+      },
+      "tempo": 6
+    },
+    "narrativa": [
+      "O Senhor Pálido lê num canto, a poucos centímetros do fogo. Quando você chega, ele fecha o livro com um estalo seco e sorri, pela primeira vez, com todos os dentes.",
+      {
+        "quem": "nosferatu",
+        "texto": "Thiago. O livro que eu lhe dei: ainda lê, ou já terminou?"
+      },
+      {
+        "texto": "“Ainda estou lendo.”",
+        "se": {
+          "flag": "pal_estado",
+          "valor": "livro"
+        }
+      },
+      {
+        "texto": "“Terminei.”",
+        "se": {
+          "flag": "pal_estado",
+          "valor": "concluido"
+        }
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Então guarde-o com carinho. Não é um livro para ser lido sem pressa, nem para ser esquecido numa gaveta."
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Esta noite eu me despeço do hotel. Os velhos devem partir antes que os jovens percam a paciência."
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Obrigado pela educação. Poucos têm. Quando precisar de coragem, lembre-se de que alguém acreditou em você."
+      },
+      "Ele faz uma pequena reverência, abre o livro outra vez e volta à leitura, como quem encerra uma conversa."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_invisivel",
+    "narrativa": [
+      "O Homem das Faixas gira a taça entre dedos cobertos de luvas. Parece sorrir por baixo das faixas, embora você não possa ver nada ali.",
+      {
+        "quem": "homem_invisivel",
+        "texto": "Thiago! O entregador de convites. Veio brindar comigo ou me importunar?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu vim cumprimentar."
+      },
+      {
+        "quem": "homem_invisivel",
+        "texto": "Cumprimento aceito. E já que está aqui, tenho um pequeno problema. Perdi a luva esquerda. Foi na festa. Aposto que alguém a tomou emprestada sem pedir."
+      },
+      {
+        "quem": "homem_invisivel",
+        "texto": "Sem ela, as pessoas veem coisas que não precisam ver. E eu não gosto de ser visto, entende?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Onde o senhor a perdeu?"
+      },
+      {
+        "quem": "homem_invisivel",
+        "texto": "Perto de onde a música não vem de ninguém. É tudo o que lembro."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "Perto de onde a música não vem de ninguém. A orquestra sem músicos."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "inv_orquestra",
+        "texto": "Procurar perto da orquestra",
+        "destino": "baile_inv_achou"
+      },
+      {
+        "id": "inv_bufe",
+        "texto": "Procurar perto do bufê",
+        "destino": "baile_inv_errou"
+      },
+      {
+        "id": "inv_cortina",
+        "texto": "Procurar atrás das cortinas de veludo",
+        "destino": "baile_inv_errou"
+      },
+      {
+        "id": "inv_recusa",
+        "texto": "Dizer que vai pensar no assunto",
+        "destino": "baile_salao",
+        "efeitos": {
+          "flags": {
+            "inv_baile": true
+          },
+          "tempo": 2
+        }
+      }
+    ],
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_inv_errou",
+    "chegada": {
+      "barras": {
+        "sanidade": -2
+      },
+      "tempo": 4
+    },
+    "narrativa": [
+      "Você procura com a atenção de quem acha que está sendo espiado. Debaixo de uma mesa, atrás de uma cortina, entre duas taças: nada.",
+      "Quando se levanta, tem a sensação de que alguém, atrás de você, deu uma risadinha. Ninguém está lá.",
+      {
+        "estilo": "pensamento",
+        "texto": "Aqui não. Ele disse: perto de onde a música não vem de ninguém."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_invisivel",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_inv_achou",
+    "chegada": {
+      "flags": {
+        "inv_baile": true,
+        "inv_deve_favor": true
+      },
+      "somar": {
+        "fragmentos": 1
+      },
+      "relacoes": {
+        "homem_invisivel": {
+          "afeto": 8
+        }
+      },
+      "barras": {
+        "sanidade": -1
+      },
+      "tempo": 8
+    },
+    "narrativa": [
+      "Você se aproxima da orquestra, onde as cadeiras vazias estão dispostas em semicírculo, os instrumentos tocando sozinhos. No chão, sob uma cadeira de violoncelo, algo se mexe.",
+      "É uma luva de couro branco, de dedos compridos, que se contorce devagar como um bicho acordando. Quando você a pega, ela fecha os dedos em volta do seu pulso, por um segundo, e depois relaxa, inofensiva.",
+      {
+        "estilo": "pensamento",
+        "texto": "Uma luva que se mexe sozinha. Deve ser coisa de ventilação."
+      },
+      "Você a leva de volta. O Homem das Faixas a pega e calça com um movimento tão rápido que você mal acompanha.",
+      {
+        "quem": "homem_invisivel",
+        "texto": "Perfeito. Sabia que você seria o primeiro a perceber. Eu pago o que devo, e cobro o que me devem."
+      },
+      {
+        "quem": "homem_invisivel",
+        "texto": "Fique com um favor meu, hóspede. Um dia vai precisar."
+      },
+      "Ele ergue a taça numa saudação, e a taça esvazia sozinha.",
+      {
+        "estilo": "sistema",
+        "texto": "O Homem das Faixas <b>deve um favor</b> a você. Isso poderá ser cobrado no próximo capítulo."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_arthur",
+    "chegada": {
+      "flags": {
+        "arthur_baile": true
+      },
+      "relacoes": {
+        "arthur": {
+          "afeto": 6
+        }
+      },
+      "barras": {
+        "sanidade": 1
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "Arthur está de pé, junto à lareira, com o caderno cheio de anotações apertado contra o peito, e um copo de água que ele não lembra de beber.",
+      {
+        "quem": "arthur",
+        "texto": "Thiago! Eu estava te procurando. Sente aqui, ou melhor, escute aqui, que a música é alta."
+      },
+      {
+        "quem": "arthur",
+        "texto": "Anotei a noite inteira. Primeiro: o Conde disse que fundou isto há três mil anos. Ninguém riu. Nenhuma única pessoa."
+      },
+      {
+        "quem": "arthur",
+        "texto": "Segundo: o mordomo nunca pisca. Eu contei."
+      },
+      {
+        "quem": "arthur",
+        "texto": "Terceiro: os instrumentos tocam sem músicos, e o que mais me incomoda, é que ninguém acha estranho."
+      },
+      {
+        "quem": "thiago",
+        "texto": "E o que você acha que isso quer dizer?"
+      },
+      {
+        "quem": "arthur",
+        "texto": "Quer dizer que eu não sei nada ainda. Mas quero saber. E eu preciso de uma pessoa de confiança que faça perguntas comigo."
+      },
+      {
+        "quem": "arthur",
+        "texto": "Depois desta noite, as portas da casa vão mudar. Vem aí muita coisa, Thiago. Eu vou te procurar assim que o dia amanhecer."
+      },
+      "Ele rasga uma folha do caderno, dobra duas vezes e a coloca na sua mão.",
+      {
+        "estilo": "sistema",
+        "texto": "Arthur tem <b>várias missões</b> guardadas para você. Elas começam no próximo capítulo."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_macha_cesar",
+    "chegada": {
+      "conhece": [
+        "cesar"
+      ],
+      "flags": {
+        "macha_baile": true
+      },
+      "relacoes": {
+        "macha": {
+          "afeto": 5
+        },
+        "cesar": {
+          "afeto": -2
+        }
+      },
+      "tempo": 8
+    },
+    "narrativa": [
+      "Perto do bufê, Macha, com o cabelo preso num rabo de cavalo apressado e uma jaqueta de couro por cima do vestido, empurra um bolinho para dentro da boca com uma expressão de quem foi arrastada.",
+      {
+        "quem": "macha",
+        "texto": "Thiago! Eu nunca vi você de colete. Dá um ar de professor de tango."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Foi presente da Louise."
+      },
+      {
+        "quem": "macha",
+        "texto": "Fez bem. Quando a garagem abrir, as aulas de direção começam. Prepare a paciência. E um capacete."
+      },
+      "Um rapaz baixo, de cabelos espetados, olhos inquietos e um paletó claramente emprestado, aparece do outro lado do bufê, sem tirar os olhos de um ponto distante no salão. É Mavis, dançando com um convidado qualquer.",
+      {
+        "quem": "macha",
+        "texto": "Esse é o César. Cuida do canil. Late mais do que os cachorros."
+      },
+      {
+        "quem": "cesar",
+        "texto": "Eu não latio. Eu observo."
+      },
+      {
+        "quem": "cesar",
+        "texto": "E você, o hóspede que anda de conversa com a Mavis, não é? Ouvi dizer."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu só ajudei com a festa."
+      },
+      {
+        "quem": "cesar",
+        "texto": "Ajudou, é? Eu ajudo há anos. Ninguém me serve de testemunha."
+      },
+      {
+        "quem": "macha",
+        "texto": "César. Respira."
+      },
+      "Ele solta o ar entre os dentes, com uma cara de menino contrariado, e vira a taça de uma vez.",
+      {
+        "quem": "cesar",
+        "texto": "Eu estou respirando. Prazer, hóspede. Não faça nenhuma bobagem com ela."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_salao",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_fim",
+    "chegada": {
+      "flags": {
+        "ato1_concluido": true,
+        "noite_livre": false,
+        "lugar": "suite14"
+      },
+      "ate": "07:00",
+      "sono": true,
+      "barras": {
+        "cansaco": 100,
+        "sanidade": 10,
+        "vida": 10
+      }
+    },
+    "narrativa": [
+      "A noite avança. A música desacelera, as taças esvaziam e os convidados vão se espalhando, em grupos, pelos cantos do salão. Alguém apaga um lustre, depois outro.",
+      "No topo da escada, o Conde ergue a taça uma última vez. O Mordomo está ao lado dele, imóvel.",
+      {
+        "quem": "conde",
+        "texto": "Que a casa dure, e que os hóspedes durem nela. Boa noite a todos."
+      },
+      "O Conde não olha para ninguém em particular, mas, quando a luz do último lustre bate no rosto dele, você tem certeza de que ele olhou para você.",
+      "Nas portas de vidro do fundo, o jardim espera: escuro, silencioso, com o cheiro de terra úmida e flores que você não reconhece. A chave de ferro pesa no seu bolso.",
+      {
+        "estilo": "pensamento",
+        "texto": "Eu cheguei aqui de passagem, com uma mala e um bilhete dourado. Agora estou de colete numa festa com gente que fundou castelos há três mil anos."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "E eu não quero ir embora."
+      },
+      "Você sobe devagar para a Suíte 14. No espelho, o rapaz de terno ainda parece alguém que foi convidado.",
+      {
+        "estilo": "sistema",
+        "texto": "<b>FIM DO ATO 1.</b> O jardim está aberto para você. O <b>Ato 2</b> será o próximo capítulo. Seu progresso foi salvo, e você ainda pode explorar o hotel."
       }
     ],
     "dados": {
