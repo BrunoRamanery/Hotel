@@ -370,6 +370,18 @@
         "se": {
           "flag": "clinica_ataque"
         }
+      },
+      {
+        "texto": "Uma porta de ferro no fim do corredor leva à clínica. O curativo no seu ombro lateja, como se lembrasse de uma conversa que ficou pela metade.",
+        "se": [
+          {
+            "flag": "elisabeta_desculpou"
+          },
+          {
+            "flag": "lag_clinica_feito",
+            "diferente": true
+          }
+        ]
       }
     ],
     "dados": {
@@ -592,7 +604,19 @@
   {
     "id": "biblioteca_base",
     "narrativa": [
-      "A biblioteca. Estantes altas até o teto, escadas de madeira e o cheiro doce de papel antigo. Uma bibliotecária de cabelos brancos arruma livros numa mesa, com uma coruja pequena empoleirada ao lado."
+      "A biblioteca. Estantes altas até o teto, escadas de madeira e o cheiro doce de papel antigo. Uma bibliotecária de cabelos brancos arruma livros numa mesa, com uma coruja pequena empoleirada ao lado.",
+      {
+        "texto": "Mavis passa apressada com uma pilha de livros e pára por um segundo. “Thiago! A médica da clínica perguntou por você. Disse que o seu curativo precisa ser visto de novo. Corredores, depois ‘Voltar à clínica’.”",
+        "se": [
+          {
+            "flag": "elisabeta_desculpou"
+          },
+          {
+            "flag": "lag_clinica_feito",
+            "diferente": true
+          }
+        ]
+      }
     ],
     "dados": {
       "hub": true,
@@ -3116,6 +3140,23 @@
             "max": 18
           }
         ]
+      },
+      {
+        "texto": "Jehan limpa um copo sem te olhar. “Passou na clínica? Ela não pede isso à toa. Vá antes que a noite caia.”",
+        "se": [
+          {
+            "flag": "elisabeta_desculpou"
+          },
+          {
+            "flag": "lag_clinica_feito",
+            "diferente": true
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
+          }
+        ]
       }
     ],
     "dados": {
@@ -5053,6 +5094,10 @@
         {
           "area": "corredores",
           "texto": "Voltar à clínica (as dores)"
+        },
+        {
+          "area": "hall",
+          "texto": "A médica quer rever o seu curativo (clínica)"
         }
       ]
     },
@@ -7895,6 +7940,10 @@
         {
           "area": "corredores",
           "texto": "Voltar à clínica (as dores)"
+        },
+        {
+          "area": "hall",
+          "texto": "A médica quer rever o seu curativo (clínica)"
         }
       ],
       "marcadores": [
@@ -7944,6 +7993,10 @@
       {
         "estilo": "pensamento",
         "texto": "Mais uma coisa para não fazer sozinho neste hotel."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Dica: o paciente costuma fazer barulho depois da janta. Fique na <b>Suíte 14</b> entre <b>19h e 21h</b> e escute."
       }
     ],
     "dados": {
@@ -7968,6 +8021,10 @@
         {
           "area": "corredores",
           "texto": "Voltar à clínica (as dores)"
+        },
+        {
+          "area": "hall",
+          "texto": "A médica quer rever o seu curativo (clínica)"
         }
       ],
       "marcadores": [
@@ -8017,6 +8074,10 @@
       {
         "estilo": "pensamento",
         "texto": "Mais uma coisa para não fazer sozinho neste hotel."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Dica: o paciente costuma fazer barulho depois da janta. Fique na <b>Suíte 14</b> entre <b>19h e 21h</b> e escute."
       }
     ],
     "dados": {
@@ -10251,7 +10312,15 @@
       "Você respira fundo. Faz sentido que tudo comece e termine aqui.",
       {
         "estilo": "sistema",
-        "texto": "Fim da parte jogável desta versão. O <b>Baile da Fundação</b> será o próximo capítulo. Obrigado por testar! Seu progresso foi salvo."
+        "texto": "<b>FIM DO CAPÍTULO 1.</b> O jogo não quebrou: o <b>Baile da Fundação</b> será o próximo capítulo. Seu progresso foi salvo e você ainda pode explorar o hotel."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Há uma história que você deixou passar: <b>a clínica e o paciente que fugiu</b>. Se quiser ver, vá aos Corredores e escolha “Voltar à clínica”. Depois, fique na Suíte 14 entre 19h e 21h.",
+        "se": {
+          "flag": "lag_clinica_feito",
+          "diferente": true
+        }
       }
     ],
     "dados": {
@@ -10259,5 +10328,145 @@
     },
     "destino_auto": "hub_salao_festas",
     "fundo": "salao_festas"
+  },
+  {
+    "id": "suspeita_ataque",
+    "chegada": {
+      "barras": {
+        "vida": -10,
+        "sanidade": -6
+      },
+      "somar": {
+        "fragmentos": 1
+      },
+      "tempo": 3
+    },
+    "narrativa": [
+      "O corredor fica frio de repente. Você sente o hotel inteiro olhando para a sua nuca, de todas as portas fechadas ao mesmo tempo.",
+      "Uma mão que você não vê te agarra pela gola e te ergue do chão. Seus pés balançam. Ninguém está ali.",
+      "Uma voz sussurra bem no seu ouvido, divertida e cruel:",
+      {
+        "quem": "homem_invisivel",
+        "texto": "Humano demais, Thiago. Cheiro demais. O hotel já sabe. Eu só estou... adiantando."
+      },
+      "Você é arremessado contra a parede. O ar sai dos pulmões, a risada dá a volta no corredor e some. As luzes se apagam uma a uma.",
+      {
+        "estilo": "pensamento",
+        "texto": "Eu fiz barulho demais. Conheci gente demais. Deixei meu cheiro por toda parte."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "susp_clinica",
+    "fundo": "corredor"
+  },
+  {
+    "id": "susp_clinica",
+    "tipo": "condicional",
+    "dados": {
+      "flag": "medica",
+      "casos": {
+        "amanda": "susp_clinica_amanda",
+        "rafaela": "susp_clinica_rafaela"
+      },
+      "padrao": "susp_clinica_amanda",
+      "raiz": true
+    }
+  },
+  {
+    "id": "susp_clinica_amanda",
+    "chegada": {
+      "relacoes": {
+        "amanda": {
+          "afeto": 2
+        }
+      },
+      "ate": "07:00",
+      "sono": true
+    },
+    "narrativa": [
+      "Você acorda numa maca, sob a luz amarelada da clínica. Cheiro de ervas, álcool e um chá quente na mesinha.",
+      {
+        "quem": "amanda",
+        "texto": "Te acharam caído no corredor, Thiago. Sem febre, sem mordida, só machucado. De novo."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Foi o Homem Invisível. Ele disse que o hotel já sabe quem eu sou."
+      },
+      {
+        "quem": "amanda",
+        "texto": "Então fique fora dos olhos por um tempo. Tome um banho, coma, dê descanso ao cheiro. Seu corpo cansou de ser notado."
+      },
+      "Você dorme. Quando abre os olhos de novo, já é outra manhã."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "susp_dia",
+    "fundo": "clinica"
+  },
+  {
+    "id": "susp_clinica_rafaela",
+    "chegada": {
+      "relacoes": {
+        "rafaela": {
+          "afeto": 2
+        }
+      },
+      "ate": "07:00",
+      "sono": true
+    },
+    "narrativa": [
+      "Você acorda numa maca, sob a luz amarelada da clínica. Cheiro de ervas, álcool e um chá quente na mesinha.",
+      {
+        "quem": "rafaela",
+        "texto": "Você de novo. Caído no corredor, sem testemunha. Alguém tem mania de te tratar mal."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Foi o Homem Invisível. Ele disse que o hotel já sabe quem eu sou."
+      },
+      {
+        "quem": "rafaela",
+        "texto": "Então pare de ser notado. Banho, comida, quarto. E menos conversa pelos corredores, por favor."
+      },
+      "Você dorme. Quando abre os olhos de novo, já é outra manhã."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "susp_dia",
+    "fundo": "clinica"
+  },
+  {
+    "id": "susp_dia",
+    "chegada": {
+      "definir": {
+        "suspeita": 50,
+        "fome": 55,
+        "cansaco": 70
+      },
+      "barras": {
+        "vida": 15
+      },
+      "flags": {
+        "lugar": "suite14"
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      "Você volta à suíte devagar. O dia passou sem você. O hotel parece ter esquecido por ora a sua existência.",
+      {
+        "estilo": "sistema",
+        "texto": "Você foi atacado porque a <b>Suspeita chegou a 100</b>. Ela voltou para 50, mas perdeu-se o resto do dia. Tome banho, coma e evite conhecer gente demais de uma vez."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "suite14"
   }
 ]

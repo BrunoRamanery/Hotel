@@ -632,3 +632,69 @@ for c in C:
             {"area": "corredores", "texto": "Voltar à clínica (as dores)"}]
         c["narrativa"] = [x for x in c["narrativa"] if not (isinstance(x, dict) and "próximo capítulo" in x.get("texto", ""))]
         c["narrativa"].append(sis("Novas pistas surgiram: a <b>biblioteca</b>, o <b>bar</b> (à noite), a <b>clínica</b> e o <b>Senhor Pálido</b>."))
+
+# =====================================================================
+# v1.4.3 — (1) dicas para achar o Heitor (Homem Lagarto) e fim do Baile claro
+#          (2) Suspeita 100: o Homem Invisível ataca
+# =====================================================================
+def _cena(cena_id):
+    for c in C:
+        if c["id"] == cena_id:
+            return c
+    raise SystemExit("cena não encontrada: " + cena_id)
+
+def _add_linha(cena_id, linha):
+    _cena(cena_id).setdefault("narrativa", []).append(linha)
+
+SEM_CLINICA = [{"flag": "elisabeta_desculpou"}, {"flag": "lag_clinica_feito", "diferente": True}]
+MARCA_HALL = {"area": "hall", "texto": "A médica quer rever o seu curativo (clínica)"}
+
+# marcador no Hall assim que o pedido de desculpa termina
+_cena("desculpas_fim")["chegada"]["marcadores"].append(MARCA_HALL)
+# e some quando o jogador for à clínica
+for _m, _M in MEDICAS:
+    _cena("lag_clinica_" + _m)["chegada"]["tirar_marcadores_texto"].append(MARCA_HALL)
+    _add_linha("lag_clinica_" + _m, sis("Dica: o paciente costuma fazer barulho depois da janta. Fique na <b>Suíte 14</b> entre <b>19h e 21h</b> e escute."))
+
+# Mavis e Jehan comentam
+_add_linha("biblioteca_base", n("Mavis passa apressada com uma pilha de livros e pára por um segundo. “Thiago! A médica da clínica perguntou por você. Disse que o seu curativo precisa ser visto de novo. Corredores, depois ‘Voltar à clínica’.”", se=SEM_CLINICA))
+_add_linha("bar_base", n("Jehan limpa um copo sem te olhar. “Passou na clínica? Ela não pede isso à toa. Vá antes que a noite caia.”", se=[{"flag": "elisabeta_desculpou"}, {"flag": "lag_clinica_feito", "diferente": True}, {"flag": "@hora", "min": 19, "max": 21}]))
+_add_linha("hub_corredores", n("Uma porta de ferro no fim do corredor leva à clínica. O curativo no seu ombro lateja, como se lembrasse de uma conversa que ficou pela metade.", se=SEM_CLINICA))
+
+# fim do Baile mais claro
+_b = _cena("baile_entrada")
+_b["narrativa"] = [x for x in _b["narrativa"] if not (isinstance(x, dict) and "Fim da parte jogável" in x.get("texto", ""))]
+_b["narrativa"].append(sis("<b>FIM DO CAPÍTULO 1.</b> O jogo não quebrou: o <b>Baile da Fundação</b> será o próximo capítulo. Seu progresso foi salvo e você ainda pode explorar o hotel."))
+_b["narrativa"].append(sis("Há uma história que você deixou passar: <b>a clínica e o paciente que fugiu</b>. Se quiser ver, vá aos Corredores e escolha “Voltar à clínica”. Depois, fique na Suíte 14 entre 19h e 21h.", se={"flag": "lag_clinica_feito", "diferente": True}))
+
+# ---------------------------------------------------------------------
+# SUSPEITA 100 — o Homem Invisível ataca (o motor chama "suspeita_ataque")
+# ---------------------------------------------------------------------
+cena("suspeita_ataque", [
+    "O corredor fica frio de repente. Você sente o hotel inteiro olhando para a sua nuca, de todas as portas fechadas ao mesmo tempo.",
+    "Uma mão que você não vê te agarra pela gola e te ergue do chão. Seus pés balançam. Ninguém está ali.",
+    "Uma voz sussurra bem no seu ouvido, divertida e cruel:",
+    f("homem_invisivel", "Humano demais, Thiago. Cheiro demais. O hotel já sabe. Eu só estou... adiantando."),
+    "Você é arremessado contra a parede. O ar sai dos pulmões, a risada dá a volta no corredor e some. As luzes se apagam uma a uma.",
+    pens("Eu fiz barulho demais. Conheci gente demais. Deixei meu cheiro por toda parte."),
+], destino_auto="susp_clinica",
+   chegada={"barras": {"vida": -10, "sanidade": -6}, "somar": {"fragmentos": 1}, "tempo": 3},
+   dados={"raiz": True}, fundo="corredor")
+
+por_medica("susp_clinica")
+for m, M in MEDICAS:
+    cena("susp_clinica_" + m, [
+        "Você acorda numa maca, sob a luz amarelada da clínica. Cheiro de ervas, álcool e um chá quente na mesinha.",
+        f(m, "Te acharam caído no corredor, Thiago. Sem febre, sem mordida, só machucado. De novo." if m == "amanda" else "Você de novo. Caído no corredor, sem testemunha. Alguém tem mania de te tratar mal."),
+        f("thiago", "Foi o Homem Invisível. Ele disse que o hotel já sabe quem eu sou."),
+        f(m, "Então fique fora dos olhos por um tempo. Tome um banho, coma, dê descanso ao cheiro. Seu corpo cansou de ser notado." if m == "amanda" else "Então pare de ser notado. Banho, comida, quarto. E menos conversa pelos corredores, por favor."),
+        "Você dorme. Quando abre os olhos de novo, já é outra manhã.",
+    ], destino_auto="susp_dia", chegada={"relacoes": {m: {"afeto": 2}}, "ate": "07:00", "sono": True},
+       dados={"raiz": True}, fundo="clinica")
+
+cena("susp_dia", [
+    "Você volta à suíte devagar. O dia passou sem você. O hotel parece ter esquecido por ora a sua existência.",
+    sis("Você foi atacado porque a <b>Suspeita chegou a 100</b>. Ela voltou para 50, mas perdeu-se o resto do dia. Tome banho, coma e evite conhecer gente demais de uma vez."),
+], destino_auto="hub_suite14",
+   chegada={"definir": {"suspeita": 50, "fome": 55, "cansaco": 70}, "barras": {"vida": 15}, "flags": {"lugar": "suite14"}, "tempo": 5},
+   dados={"raiz": True}, fundo="suite14")

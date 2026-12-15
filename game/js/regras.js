@@ -245,12 +245,14 @@ function rolarTeste(estado, teste) {
  *   Fome 0            -> morte
  *   Fome <= 5         -> desmaio (acorda na clínica)
  *   Cansaço 0         -> desmaio
+ *   Suspeita 100      -> ataque do Homem Invisível (acorda na clínica, Suspeita volta a 50)
  *   Fome <= 10        -> alucinação (no máximo uma a cada 3 horas)
  */
 function situacaoCritica(estado) {
   if (!estado.flags.fome_ativa) return null;
   if (estado.fome <= 0) return "morte_fome";
   if (estado.fome <= 5 || estado.cansaco <= 0) return "desmaio";
+  if (estado.suspeita >= 100) return "suspeita_ataque";   // o Homem Invisível ataca
   if (estado.fome <= 10) {
     const bloco = Math.floor(estado.minutos / 180);
     if (estado.flags.alucinou_bloco !== bloco) return "alucinacao";
@@ -276,7 +278,8 @@ function avisosDeStatus(estado) {
   const a = [];
   if (estado.fome <= 35) a.push(`Você está com fome. ${textoProximaRefeicao(estado)}; a água do refeitório está sempre disponível.`);
   if (estado.cansaco <= 30) a.push(`Você está exausto. Um cochilo ajuda, e à noite o certo é dormir na Suíte 14.`);
-  if (estado.suspeita >= 40) a.push(`Você está cheirando a humano e os olhares notam. Um banho na Suíte 14 baixa a Suspeita.`);
+  if (estado.suspeita >= 85) a.push(`PERIGO: a Suspeita está quase em 100. Algo no hotel vai reagir. Tome um banho na Suíte 14 agora.`);
+  else if (estado.suspeita >= 40) a.push(`Você está cheirando a humano e os olhares notam. Um banho na Suíte 14 baixa a Suspeita.`);
   if (h >= 21 && h < 22) a.push(`Falta pouco para as 22h: depois disso, os corredores são proibidos.`);
   else if (h >= 22 || h < 6) a.push(`Os corredores são proibidos a esta hora. Volte para a Suíte 14.`);
   return a.slice(0, 2);
