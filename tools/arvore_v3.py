@@ -302,7 +302,6 @@ cena("inv2_arthur", [
     f("thiago", "No baile, então. Nós dois vamos conversar com o Jonathan."),
     "Arthur sorri, de verdade pela primeira vez, e guarda os papéis na pasta.",
     sis("Missão concluída: <b>Um Passo Mais Perto do Homem Invisível</b>."),
-    sis("O Baile da Fundação está liberado: vá ao salão de festas quando estiver pronto.", se={"flag": "@baile"}, ao={"marcadores": [{"area": "salao_festas", "texto": "Baile da Fundação"}]}),
 ], destino_auto="biblioteca_base",
    chegada={"flags": {"inv2_estado": "concluida"}, "relacoes": {"arthur": {"afeto": 8}}, "barras": {"sanidade": 4}, "tempo": 25,
             "tirar_marcadores_texto": [{"area": "biblioteca", "texto": "Arthur tem novidades"}]},

@@ -82,15 +82,15 @@ function valorDeFlag(estado, nome) {
     const alvo = estado.flags[nome.slice(8)];
     return alvo !== undefined && estado.minutos >= alvo;
   }
-  // @arthur -> Vestido concluído + pelo menos 6 fragmentos (e Arthur ainda não visto)
+  // @arthur -> Vestido concluído + pelo menos 5 fragmentos (e Arthur ainda não visto)
   if (nome === "@arthur") {
-    return estado.flags.vestido_estado === "concluido" && (estado.flags.fragmentos || 0) >= 6
+    return estado.flags.vestido_estado === "concluido" && (estado.flags.fragmentos || 0) >= 5
         && estado.flags.arthur_estado === undefined;
   }
   // @jehan -> Vestido concluído e, se Arthur já está liberado, ele vem antes; Jehan ainda não visto
   if (nome === "@jehan") {
     return estado.flags.vestido_estado === "concluido" && estado.flags.jehan_estado === undefined
-        && (estado.flags.arthur_estado === "concluido" || (estado.flags.fragmentos || 0) < 6);
+        && estado.flags.arthur_estado === "concluido";
   }
   // @baile -> Homem Invisível (2ª parte) concluído E um caminho do pedido de desculpa concluído (A ou B)
   if (nome === "@baile") {

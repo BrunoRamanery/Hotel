@@ -326,6 +326,26 @@
         }
       },
       {
+        "id": "lua_op",
+        "texto": "Há uma gata branca deitada na sua cama",
+        "destino": "lua_quarto",
+        "se": [
+          {
+            "flag": "roupa_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "lua_feito",
+            "diferente": true
+          },
+          {
+            "flag": "@hora",
+            "min": 21,
+            "max": 23
+          }
+        ]
+      },
+      {
         "id": "mapa",
         "texto": "Abrir o mapa",
         "destino": "@mapa"
@@ -849,6 +869,10 @@
           {
             "flag": "baile_inicio",
             "diferente": true
+          },
+          {
+            "flag": "pal_perdido",
+            "diferente": true
           }
         ]
       },
@@ -885,27 +909,27 @@
           },
           {
             "flag": "@hora",
-            "min": 8,
+            "min": 12,
             "max": 18
           }
         ]
       },
       {
-        "id": "b_arthur_op",
-        "texto": "Mostrar o livro cinza a Arthur",
-        "destino": "b_arthur",
+        "id": "teto_pal_op",
+        "texto": "Pedir o frasco ao Senhor Pálido (para o Jonathan)",
+        "destino": "teto_pal",
         "se": [
           {
-            "flag": "b_arthur_aberto",
+            "flag": "teto_ini",
             "valor": true
           },
           {
-            "flag": "b_noite",
+            "flag": "teto_pal_feito",
             "diferente": true
           },
           {
-            "flag": "arthur_estado",
-            "valor": "concluido"
+            "flag": "@noite",
+            "valor": false
           }
         ]
       },
@@ -1195,6 +1219,44 @@
           "flag": "@noite",
           "valor": false
         }
+      },
+      {
+        "id": "teto_op",
+        "texto": "Jonathan está de pé perto da lista de convidados",
+        "destino": "teto_jonathan",
+        "se": [
+          {
+            "flag": "roupa_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "teto_ini",
+            "diferente": true
+          },
+          {
+            "flag": "@noite",
+            "valor": false
+          }
+        ]
+      },
+      {
+        "id": "teto_fim_op",
+        "texto": "Contar ao Jonathan que não conseguiu o frasco",
+        "destino": "teto_fim",
+        "se": [
+          {
+            "flag": "teto_pal_feito",
+            "valor": true
+          },
+          {
+            "flag": "teto_fim",
+            "diferente": true
+          },
+          {
+            "flag": "@noite",
+            "valor": false
+          }
+        ]
       },
       {
         "id": "mapa",
@@ -1526,6 +1588,24 @@
           "flag": "@noite",
           "valor": false
         }
+      },
+      {
+        "id": "nix_r_op",
+        "texto": "Falar com a Nix, que come sozinha numa ponta da sala",
+        "destino": "nix_r_refeitorio",
+        "se": [
+          {
+            "flag": "nix_r_aberta",
+            "valor": true
+          },
+          {
+            "flag": "nix_r_ini",
+            "diferente": true
+          },
+          {
+            "flag": "@refeicao"
+          }
+        ]
       },
       {
         "id": "mapa",
@@ -2883,16 +2963,29 @@
         }
       },
       {
-        "id": "baile_op",
-        "texto": "Entrar no Baile da Fundação",
-        "destino": "baile_entrada",
+        "id": "baile_nix_op",
+        "texto": "Ir ao encontro da Nix, na porta do salão de festas",
+        "destino": "baile_nix_porta",
         "se": [
           {
-            "flag": "@baile"
+            "flag": "nix_r_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "@dia_passou:nix_dia"
+          },
+          {
+            "flag": "inv2_estado",
+            "valor": "concluida"
           },
           {
             "flag": "baile_inicio",
             "diferente": true
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
           }
         ]
       },
@@ -3257,6 +3350,54 @@
           {
             "flag": "caminho_escolhido",
             "diferente": true
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "id": "roupa_bar_op",
+        "texto": "Louise e Gabriel acenam: o convite do Baile chegou",
+        "destino": "roupa_bar",
+        "se": [
+          {
+            "flag": "pos_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "vestido_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "roupa_ini",
+            "diferente": true
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "id": "eug_bar_op",
+        "texto": "Juntar-se aos hóspedes no bar (todos conversam baixo)",
+        "destino": "eug_bar",
+        "se": [
+          {
+            "flag": "nix_r_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "eug_bar",
+            "diferente": true
+          },
+          {
+            "flag": "nix_dia",
+            "valor": "@dia"
           },
           {
             "flag": "@hora",
@@ -4390,7 +4531,7 @@
       "casos": {
         "true": "porta_batem"
       },
-      "padrao": "dormir_gate3",
+      "padrao": "dormiu",
       "raiz": true
     }
   },
@@ -9141,21 +9282,6 @@
       {
         "estilo": "sistema",
         "texto": "Missão concluída: <b>Um Passo Mais Perto do Homem Invisível</b>."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "O Baile da Fundação está liberado: vá ao salão de festas quando estiver pronto.",
-        "se": {
-          "flag": "@baile"
-        },
-        "ao_mostrar": {
-          "marcadores": [
-            {
-              "area": "salao_festas",
-              "texto": "Baile da Fundação"
-            }
-          ]
-        }
       }
     ],
     "dados": {
@@ -9478,826 +9604,6 @@
     },
     "destino_auto": "biblioteca_base",
     "fundo": "biblioteca"
-  },
-  {
-    "id": "a_jehan",
-    "chegada": {
-      "flags": {
-        "caminho_escolhido": true,
-        "caminho": "A"
-      },
-      "relacoes": {
-        "jehan": {
-          "afeto": 3
-        }
-      },
-      "tempo": 10,
-      "tirar_marcadores_texto": [
-        {
-          "area": "bar",
-          "texto": "Conversar com Jehan (à noite)"
-        },
-        {
-          "area": "biblioteca",
-          "texto": "Investigar a história de Elisabeta"
-        }
-      ]
-    },
-    "narrativa": [
-      "O bar está quase vazio. Jehan sorri de leve quando você se senta no balcão, e já desliza o copo de sempre.",
-      {
-        "quem": "jehan",
-        "texto": "Você tem cara de quem quer perguntar uma coisa grande. Tente começar pelo pedacinho."
-      },
-      {
-        "quem": "thiago",
-        "texto": "A mulher do piano pediu desculpas. Ela se chama Elisabeta. Eu queria entender quem ela era."
-      },
-      {
-        "texto": "Ele para de enxugar o copo. “Depois do Homem Lagarto, eu devo muita explicação a você. Mais do que devo a qualquer hóspede.”",
-        "se": {
-          "flag": "lag_estado",
-          "valor": "venceu"
-        }
-      },
-      {
-        "texto": "Ele para de enxugar o copo. “Depois do que você viu no corredor, eu devo muita explicação a você.”",
-        "se": {
-          "flag": "lag_estado",
-          "valor": "lutou"
-        }
-      },
-      {
-        "texto": "Ele para de enxugar o copo e demora a falar.",
-        "se": [
-          {
-            "flag": "lag_estado",
-            "diferente": "venceu"
-          },
-          {
-            "flag": "lag_estado",
-            "diferente": "lutou"
-          }
-        ]
-      },
-      {
-        "quem": "jehan",
-        "texto": "Eu não conto essa história no balcão. A biblioteca está vazia a esta hora. Vem."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "a_biblioteca",
-    "fundo": "bar"
-  },
-  {
-    "id": "a_biblioteca",
-    "chegada": {
-      "relacoes": {
-        "enola": {
-          "afeto": -6
-        },
-        "jehan": {
-          "afeto": 6
-        }
-      },
-      "barras": {
-        "sanidade": -3
-      },
-      "tempo": 45
-    },
-    "narrativa": [
-      "A biblioteca está iluminada só por duas lâmpadas verdes. Enola está atrás do balcão, com a coruja no ombro, e franze o rosto assim que vê Jehan entrar com você.",
-      {
-        "quem": "enola",
-        "texto": "Senhor Jehan. Isto é uma biblioteca, não um confessionário."
-      },
-      {
-        "quem": "jehan",
-        "texto": "Eu sei. Eu só preciso de uma mesa."
-      },
-      {
-        "quem": "enola",
-        "texto": "Aquilo que o senhor vai contar não deveria ser contado. Mas a casa tem regras que o senhor conhece melhor do que eu."
-      },
-      "Ela volta a arrumar livros, de costas, em um silêncio que corta. Você sente que acaba de gastar um pouco da simpatia dela.",
-      "Jehan escolhe a mesa mais afastada, olha em volta, e baixa a voz.",
-      {
-        "quem": "jehan",
-        "texto": "O hotel é mais velho do que parece. Antes de ter esse nome, era uma casa de campo de uma família que organizava saraus. Eles recebiam gente de toda parte. Músicos, poetas, forasteiros."
-      },
-      {
-        "quem": "jehan",
-        "texto": "Numa dessas noites, chegou uma pianista. Ninguém sabia de onde. Ela tocou por três horas e ninguém conseguiu aplaudir, de tanto que a música prendia."
-      },
-      {
-        "quem": "jehan",
-        "texto": "Dizem que o dono da casa nunca mais foi o mesmo. Que ela ficou. Que ainda toca. Que a música nunca termina."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Mas ela é filha... não, mãe da Mavis. É o que a Mavis disse. E a esposa do fundador morreu há anos."
-      },
-      "Jehan sorri, mas o sorriso não chega aos olhos.",
-      {
-        "quem": "jehan",
-        "texto": "Eu contei o que eu sei. O resto são versões. Tem versão em que ela é a esposa. Tem versão em que não. Se você quer a versão da Mavis, pergunte a ela. Quem sabe, no Baile."
-      },
-      {
-        "quem": "jehan",
-        "texto": "Mas pergunte devagar. Algumas perguntas são feridas que cicatrizaram mal."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "a_fim",
-    "fundo": "biblioteca"
-  },
-  {
-    "id": "a_fim",
-    "chegada": {
-      "flags": {
-        "pos_estado": "concluido",
-        "caminho_fim": "A",
-        "baile_mavis_a": true,
-        "lugar": "suite14"
-      },
-      "tempo": 15
-    },
-    "narrativa": [
-      "Jehan fecha o caderno de pensamentos que não escreveu e acompanha você até a porta da suíte.",
-      {
-        "quem": "jehan",
-        "texto": "Tome cuidado com o que faz com isso. Quando as pessoas aqui sabem demais, começam a procurar demais."
-      },
-      {
-        "estilo": "pensamento",
-        "texto": "A história tinha buracos. Mas os buracos têm formato. Talvez o formato diga mais do que a história."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "Missão concluída: <b>Os Contos de Jehan</b> (Caminho A). No Baile, você poderá conversar com Mavis sobre a mãe dela."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "O Baile da Fundação está liberado: vá ao salão de festas quando estiver pronto.",
-        "se": {
-          "flag": "@baile"
-        },
-        "ao_mostrar": {
-          "marcadores": [
-            {
-              "area": "salao_festas",
-              "texto": "Baile da Fundação"
-            }
-          ]
-        }
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "hub_suite14",
-    "fundo": "suite14"
-  },
-  {
-    "id": "b_enola",
-    "narrativa": [
-      "Você chega à biblioteca com uma pergunta guardada no bolso. Enola está atrás do balcão, com a coruja no ombro e um livro aberto.",
-      {
-        "quem": "thiago",
-        "texto": "Enola, eu queria perguntar uma coisa. Sobre a mulher do quadro, no hall. A esposa do fundador."
-      },
-      "O livro cai da mão dela e bate na mesa com um estalo seco. A coruja arregala os olhos.",
-      {
-        "quem": "enola",
-        "texto": "Por que o senhor pergunta sobre essa mulher?"
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "opcoes": [
-      {
-        "id": "b_curioso",
-        "texto": "“Curiosidade. O retrato me chamou a atenção.”",
-        "destino": "b_enola2",
-        "efeitos": {
-          "flags": {
-            "b_vi": false
-          }
-        }
-      },
-      {
-        "id": "b_vi",
-        "texto": "“Eu a vi. Tocando piano, na sala de música.”",
-        "destino": "b_enola2",
-        "efeitos": {
-          "flags": {
-            "b_vi": true
-          },
-          "barras": {
-            "suspeita": 3
-          }
-        }
-      }
-    ],
-    "fundo": "biblioteca"
-  },
-  {
-    "id": "b_enola2",
-    "chegada": {
-      "flags": {
-        "caminho_escolhido": true,
-        "caminho": "B"
-      },
-      "relacoes": {
-        "enola": {
-          "afeto": -6
-        }
-      },
-      "tempo": 12,
-      "tirar_marcadores_texto": [
-        {
-          "area": "biblioteca",
-          "texto": "Investigar a história de Elisabeta"
-        },
-        {
-          "area": "bar",
-          "texto": "Conversar com Jehan (à noite)"
-        }
-      ]
-    },
-    "narrativa": [
-      {
-        "texto": "Enola dá um passo atrás. “O senhor não deveria. Quem vê aquela mulher, não esquece. E quem esquece, às vezes, é melhor.”",
-        "se": {
-          "flag": "b_vi",
-          "valor": true
-        }
-      },
-      {
-        "texto": "Ela aperta os lábios. “Curiosidade é como a fome, senhor Thiago. Dá a impressão de que se resolve comendo.”",
-        "se": {
-          "flag": "b_vi",
-          "diferente": true
-        }
-      },
-      {
-        "quem": "enola",
-        "texto": "Aquilo que está nos livros foi escrito por quem não viu o que aconteceu. Eu vi. E tenho razões para preferir que essa história durma."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Mas ela me procurou. Ela pediu desculpas. Eu quero saber por quê."
-      },
-      "Enola olha para a coruja, como quem pede opinião, e a coruja, claro, não responde.",
-      {
-        "quem": "enola",
-        "texto": "O senhor é teimoso. Eu aprendi a não discutir com gente teimosa. Segunda prateleira à esquerda, atrás do mapa. Um livro de capa cinza, sem título."
-      },
-      {
-        "quem": "enola",
-        "texto": "Eu não vou ajudar a ler. Também não vou impedir."
-      },
-      {
-        "item": "livro_elisabeta"
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_leitura",
-    "fundo": "biblioteca"
-  },
-  {
-    "id": "b_leitura",
-    "chegada": {
-      "barras": {
-        "sanidade": -4
-      },
-      "tempo": 90
-    },
-    "narrativa": [
-      "Você leva o livro cinza para uma mesa no fundo e lê por horas, até a luz amarelar nas janelas.",
-      "É uma crônica da casa antiga: um sarau, uma pianista, um casamento com o dono da casa, uma morte que ninguém descreve. Os parágrafos mais importantes foram riscados com tinta preta.",
-      "Mas sobram detalhes. Um nome, Elisabeta. Uma filha adotiva. Um retrato pintado dois dias antes da morte.",
-      {
-        "estilo": "pensamento",
-        "texto": "Mavis disse que aquela mulher era a mãe dela. Mas a esposa do fundador morreu há tantos anos que Mavis, pelo rosto, nem deveria ter conhecido."
-      },
-      {
-        "estilo": "pensamento",
-        "texto": "Ou ela conheceu. E eu não sei de quanto tempo estamos falando."
-      },
-      "Você junta o que já ouviu antes: a risada de Jonathan, o silêncio de Jehan, o rosto assustado de Elisabeta no quadro. Nada fecha. Tudo se parece.",
-      "Alguém precisa explicar isso. Duas pessoas conhecem o assunto de verdade."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "opcoes": [
-      {
-        "id": "b_jon",
-        "texto": "Ir atrás de Jonathan, no refeitório",
-        "destino": "b_jonathan"
-      },
-      {
-        "id": "b_mav",
-        "texto": "Ir atrás de Mavis, nos corredores",
-        "destino": "b_mavis"
-      }
-    ],
-    "fundo": "biblioteca"
-  },
-  {
-    "id": "b_jonathan",
-    "narrativa": [
-      "Jonathan está sentado numa mesa do refeitório, conferindo uma lista. Quando vê o livro cinza nas suas mãos, o lápis para no ar.",
-      {
-        "quem": "thiago",
-        "texto": "Jonathan, tem alguma coisa errada nessa história. A esposa do fundador, a Mavis, a Elisabeta. Eu queria que você me explicasse."
-      },
-      "Ele fecha a lista, devagar, e olha em volta antes de responder.",
-      {
-        "quem": "jonathan",
-        "texto": "Você é esperto. Mais esperto do que eu imaginei quando te dei a lista de convites."
-      },
-      {
-        "quem": "jonathan",
-        "texto": "Eu posso te explicar. Mas essa explicação tem um preço, Thiago. Você teria que ficar do meu lado no que vier depois do Baile."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Do seu lado em quê?"
-      },
-      {
-        "quem": "jonathan",
-        "texto": "Você vai entender. Quando entender, vai agradecer."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "opcoes": [
-      {
-        "id": "b_jon_sim",
-        "texto": "“Estou com você.”",
-        "destino": "b_jon_fim",
-        "efeitos": {
-          "flags": {
-            "b_lado": "jonathan",
-            "jon_aliado": true
-          },
-          "relacoes": {
-            "jonathan": {
-              "afeto": 10
-            }
-          }
-        }
-      },
-      {
-        "id": "b_jon_nao",
-        "texto": "“Preciso pensar. Não aceito nada às cegas.”",
-        "destino": "b_jon_fim",
-        "efeitos": {
-          "flags": {
-            "b_lado": "jonathan",
-            "jon_aliado": false
-          },
-          "relacoes": {
-            "jonathan": {
-              "afeto": -2
-            }
-          }
-        }
-      }
-    ],
-    "fundo": "refeitorio"
-  },
-  {
-    "id": "b_jon_fim",
-    "chegada": {
-      "tempo": 10,
-      "barras": {
-        "suspeita": 3
-      }
-    },
-    "narrativa": [
-      "Jonathan sorri e dá um tapinha na sua mão sobre a mesa.",
-      {
-        "quem": "jonathan",
-        "texto": "Pense. Você tem até o Baile. A história de Elisabeta é mais feia do que o livro conta. E vai ficar mais feia, se você continuar fuçando sozinho."
-      },
-      "Quando ele se levanta, deixa na mesa um guardanapo dobrado. Dentro, escrito à pressa: “Pergunte ao Arthur sobre as cartas.”",
-      {
-        "estilo": "pensamento",
-        "texto": "Ele me mandou para o Arthur. Será por quê?"
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_arthur_ponte",
-    "fundo": "refeitorio"
-  },
-  {
-    "id": "b_mavis",
-    "chegada": {
-      "flags": {
-        "b_lado": "mavis"
-      },
-      "relacoes": {
-        "mavis": {
-          "afeto": -10
-        }
-      },
-      "barras": {
-        "sanidade": -6
-      },
-      "tempo": 12
-    },
-    "narrativa": [
-      "Você encontra Mavis ajeitando guirlandas num corredor. Ela sorri ao vê-lo, mas o sorriso some quando repara no livro cinza.",
-      {
-        "quem": "thiago",
-        "texto": "Mavis, desculpa. Eu preciso perguntar. A mulher do quadro, a esposa do fundador, você disse que era sua mãe. Isso não bate com o que está no livro."
-      },
-      "Ela desce da escada, devagar, e o silêncio entre vocês dura mais do que deveria.",
-      {
-        "quem": "mavis",
-        "texto": "Você leu isso. Sem me perguntar. Atrás de mim."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Eu... achei que você não ia querer falar."
-      },
-      {
-        "quem": "mavis",
-        "texto": "Você achou. Então não perguntou. Minha mãe não é um tema para livros, Thiago. É a minha mãe."
-      },
-      "Os olhos dela brilham, e ela se vira para esconder.",
-      {
-        "quem": "mavis",
-        "texto": "Eu preciso trabalhar."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_arthur_ponte",
-    "fundo": "corredor"
-  },
-  {
-    "id": "b_arthur_ponte",
-    "chegada": {
-      "flags": {
-        "b_arthur_aberto": true,
-        "lugar": "corredores"
-      },
-      "marcadores": [
-        {
-          "area": "biblioteca",
-          "texto": "Contar a Arthur"
-        }
-      ]
-    },
-    "narrativa": [
-      "Você sabe que não vai conseguir lidar com isso sozinho. Um nome vem à cabeça: Arthur. Ele passa as tardes lendo a história do hotel, e talvez já tenha chegado a esse ponto.",
-      {
-        "estilo": "sistema",
-        "texto": "Uma nova pista: fale com <b>Arthur</b> na biblioteca.",
-        "se": {
-          "flag": "arthur_estado",
-          "valor": "concluido"
-        }
-      },
-      {
-        "estilo": "sistema",
-        "texto": "Arthur ainda não está disponível. Continue explorando o hotel: quando acontecerem mais coisas estranhas, ele vai procurar você.",
-        "se": {
-          "flag": "arthur_estado",
-          "diferente": "concluido"
-        }
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "hub_corredores",
-    "fundo": "corredor"
-  },
-  {
-    "id": "b_arthur",
-    "chegada": {
-      "flags": {
-        "b_noite": true
-      },
-      "relacoes": {
-        "arthur": {
-          "afeto": 6
-        }
-      },
-      "tempo": 20,
-      "tirar_marcadores_texto": [
-        {
-          "area": "biblioteca",
-          "texto": "Contar a Arthur"
-        }
-      ]
-    },
-    "narrativa": [
-      "Arthur ergue os olhos quando você se aproxima com o livro cinza. Os óculos escorregam, e ele os empurra de volta.",
-      {
-        "quem": "arthur",
-        "texto": "Você achou. Eu procurei esse livro por três semanas."
-      },
-      {
-        "quem": "thiago",
-        "texto": "A Enola me deu. Disse que não ia ajudar a ler, nem impedir."
-      },
-      {
-        "quem": "arthur",
-        "texto": "Ela ajuda mais do que parece."
-      },
-      {
-        "texto": "“O Homem Invisível já fez de tudo para me atrapalhar enquanto eu lia,” você conta. Arthur concorda, sem surpresa: “As ocorrências estão ligadas. Eu tenho mapas.”",
-        "se": {
-          "flag": "fragmentos",
-          "min": 8
-        }
-      },
-      {
-        "texto": "Você conta o que o Homem Lagarto fez, e Arthur anota tudo, num ritmo que mal o deixa respirar.",
-        "se": {
-          "flag": "lag_estado",
-          "valor": "venceu"
-        }
-      },
-      {
-        "texto": "Você conta o que o Homem Lagarto fez, e Arthur anota tudo, num ritmo que mal o deixa respirar.",
-        "se": {
-          "flag": "lag_estado",
-          "valor": "lutou"
-        }
-      },
-      {
-        "quem": "arthur",
-        "texto": "Eu quero ver a sala de música com meus olhos. Hoje à noite, depois da meia-noite. Eu bato na sua porta."
-      },
-      {
-        "quem": "thiago",
-        "texto": "É proibido sair depois das dez."
-      },
-      {
-        "quem": "arthur",
-        "texto": "Eu sei. Mas é a única hora em que ela toca de verdade."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "Arthur vai bater na sua porta à noite. Quando você dormir, ele chamará."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "biblioteca_base",
-    "fundo": "biblioteca"
-  },
-  {
-    "id": "dormir_gate3",
-    "tipo": "condicional",
-    "dados": {
-      "flag": "b_noite",
-      "casos": {
-        "true": "b_bate_hora"
-      },
-      "padrao": "dormiu",
-      "raiz": true
-    }
-  },
-  {
-    "id": "b_bate_hora",
-    "tipo": "condicional",
-    "dados": {
-      "flag": "@hora",
-      "casos": {
-        "0": "b_bate_madrugada",
-        "1": "b_bate_madrugada",
-        "2": "b_bate_madrugada",
-        "3": "b_bate_madrugada",
-        "4": "b_bate_madrugada",
-        "5": "b_bate_madrugada"
-      },
-      "padrao": "b_bate",
-      "raiz": true
-    }
-  },
-  {
-    "id": "b_bate",
-    "chegada": {
-      "ate": "00:20",
-      "sono": true,
-      "barras": {
-        "cansaco": 30
-      },
-      "flags": {
-        "b_noite": false,
-        "lugar": "corredores"
-      }
-    },
-    "narrativa": [
-      "Algo desperta você no meio da noite. Pouco depois da meia-noite, o corredor é um poço escuro.",
-      "Duas batidas leves na porta. Depois uma. Depois, baixinho:",
-      {
-        "quem": "arthur",
-        "texto": "Thiago. Sou eu. Vamos."
-      },
-      "Arthur está do outro lado, de casaco, com uma lanterna pequena e os óculos tortos. Ele tem o rosto de quem não dormiu.",
-      {
-        "quem": "arthur",
-        "texto": "Pode vir, tem uma regra para andar à noite: não faça barulho e não olhe para as armaduras."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_musica",
-    "fundo": "suite14"
-  },
-  {
-    "id": "b_bate_madrugada",
-    "chegada": {
-      "tempo": 25,
-      "sono": true,
-      "barras": {
-        "cansaco": 20
-      },
-      "flags": {
-        "b_noite": false,
-        "lugar": "corredores"
-      }
-    },
-    "narrativa": [
-      "Algo desperta você no meio da noite. Pouco depois da meia-noite, o corredor é um poço escuro.",
-      "Duas batidas leves na porta. Depois uma. Depois, baixinho:",
-      {
-        "quem": "arthur",
-        "texto": "Thiago. Sou eu. Vamos."
-      },
-      "Arthur está do outro lado, de casaco, com uma lanterna pequena e os óculos tortos. Ele tem o rosto de quem não dormiu.",
-      {
-        "quem": "arthur",
-        "texto": "Pode vir, tem uma regra para andar à noite: não faça barulho e não olhe para as armaduras."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_musica",
-    "fundo": "suite14"
-  },
-  {
-    "id": "b_musica",
-    "chegada": {
-      "barras": {
-        "sanidade": -12,
-        "vida": -10
-      },
-      "flags": {
-        "confronto_eli": true
-      },
-      "tempo": 12
-    },
-    "narrativa": [
-      "A sala de música está banhada de lua. No piano, sentada de costas, Elisabeta toca uma melodia lenta, que desmancha no meio.",
-      "Arthur segura o seu braço e faz sinal de silêncio. Os dois ficam parados na porta, até ela parar de tocar.",
-      {
-        "quem": "elisabeta",
-        "texto": "Vocês vieram. Eu senti."
-      },
-      "Ela se vira devagar. Está pálida, de olhos baixos, o vestido branco fora de lugar.",
-      {
-        "quem": "thiago",
-        "texto": "Elisabeta. Eu li o livro. Eu quero entender. Quem era você? O que você era para a Mavis?"
-      },
-      {
-        "quem": "elisabeta",
-        "texto": "Para a Mavis eu era... eu era..."
-      },
-      "A palavra não vem. Ela leva a mão ao pescoço, como se procurasse algo que está lá e não está.",
-      {
-        "quem": "arthur",
-        "texto": "O seu nome está num retrato no hall. Há uma data. Dois dias depois, o registro acaba."
-      },
-      {
-        "quem": "elisabeta",
-        "texto": "Não. Não. Dois dias depois. Ninguém registra o que dói."
-      },
-      "O piano toca uma nota grave, sozinho. A lâmpada do corredor estala. O rosto dela cai e se repuxa, o cinza sobe pelo pescoço.",
-      {
-        "quem": "mulher_piano_medo",
-        "texto": "NÃO ME PERGUNTEM ISSO."
-      },
-      "As teclas explodem em uma dissonância. A porta atrás de vocês bate. O vidro de uma vitrine se parte.",
-      {
-        "quem": "arthur",
-        "texto": "Corre! AGORA!"
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_fuga",
-    "fundo": "sala_musica"
-  },
-  {
-    "id": "b_fuga",
-    "chegada": {
-      "tempo": 15
-    },
-    "narrativa": [
-      "Vocês correm. O corredor é um túnel de vermelho. O piano segue atrás, uma nota por passo, como um cachorro seguindo o cheiro.",
-      "Arthur puxa você por uma porta lateral, desce uma escada de serviço e fecha o ferrolho de uma porta de ferro: o estoque.",
-      "Dentro, o cheiro de poeira e de papel velho. Caixas empilhadas até o teto, armaduras desmontadas, um espelho coberto por um lençol.",
-      "Vocês se agacham atrás de uma pilha de baús. Do outro lado da porta, passos leves. Uma respiração. Algo roça no ferro.",
-      "Ela fica ali um longo tempo. Depois, a música se afasta, devagar, nota por nota."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "b_estoque",
-    "fundo": "estoque"
-  },
-  {
-    "id": "b_estoque",
-    "chegada": {
-      "ate": "06:30",
-      "flags": {
-        "pos_estado": "concluido",
-        "caminho_fim": "B",
-        "lugar": "suite14"
-      },
-      "relacoes": {
-        "arthur": {
-          "afeto": 10
-        }
-      },
-      "barras": {
-        "sanidade": -5,
-        "cansaco": -10
-      }
-    },
-    "narrativa": [
-      "Arthur senta no chão e tira os óculos. As mãos dele tremem.",
-      {
-        "quem": "arthur",
-        "texto": "Ela não é um fantasma, Thiago. Não do jeito que a gente imagina. É uma memória que ficou presa e perdeu a saída."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Ela não queria nos machucar. Quase."
-      },
-      {
-        "quem": "arthur",
-        "texto": "Quase é a palavra mais perigosa que existe."
-      },
-      "Vocês ficam ali até o céu clarear por uma fresta no alto. Arthur se levanta primeiro e ajuda você.",
-      {
-        "quem": "arthur",
-        "texto": "Eu volto para a biblioteca. Vou ler o livro de novo. Ela falou de um colar. E tem alguém que sabe muito sobre isso: Jonathan."
-      },
-      {
-        "estilo": "pensamento",
-        "texto": "Jonathan. Outra vez."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "Missão concluída: <b>A Sala de Música</b> (Caminho B). Arthur e você têm algo em comum agora: um segredo."
-      },
-      {
-        "estilo": "sistema",
-        "texto": "O Baile da Fundação está liberado: vá ao salão de festas quando estiver pronto.",
-        "se": {
-          "flag": "@baile"
-        },
-        "ao_mostrar": {
-          "marcadores": [
-            {
-              "area": "salao_festas",
-              "texto": "Baile da Fundação"
-            }
-          ]
-        }
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "hub_suite14",
-    "fundo": "estoque"
   },
   {
     "id": "baile_entrada",
@@ -11939,5 +11245,1255 @@
     },
     "destino_auto": "hub_suite14",
     "fundo": "suite14"
+  },
+  {
+    "id": "a_jehan",
+    "chegada": {
+      "flags": {
+        "caminho_escolhido": true,
+        "caminho": "A"
+      },
+      "relacoes": {
+        "jehan": {
+          "afeto": 3
+        }
+      },
+      "tempo": 10,
+      "tirar_marcadores_texto": [
+        {
+          "area": "bar",
+          "texto": "Conversar com Jehan (à noite)"
+        },
+        {
+          "area": "biblioteca",
+          "texto": "Investigar a história de Elisabeta"
+        }
+      ]
+    },
+    "narrativa": [
+      "O bar está quase vazio. Jehan enxuga um copo e, quando vê a sua cara, deixa o copo de lado e serve só um copo d’água.",
+      {
+        "quem": "jehan",
+        "texto": "Você está pálido, mano. Senta aí."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Jehan... tem alguma coisa errada neste lugar. Eu acho que estou enlouquecendo."
+      },
+      {
+        "quem": "jehan",
+        "texto": "Foi depois daquela noite, não foi?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu vi uma mulher tocando piano. Ela me atacou. Eu acordei na clínica."
+      },
+      "Ele olha para os lados antes de responder.",
+      {
+        "quem": "jehan",
+        "texto": "Aqui não. A biblioteca ainda está aberta. Vem comigo."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "a_biblioteca",
+    "fundo": "bar"
+  },
+  {
+    "id": "a_biblioteca",
+    "chegada": {
+      "relacoes": {
+        "enola": {
+          "afeto": -6
+        },
+        "jehan": {
+          "afeto": 6
+        }
+      },
+      "barras": {
+        "sanidade": -3
+      },
+      "tempo": 45
+    },
+    "narrativa": [
+      "A biblioteca está iluminada só por duas lâmpadas verdes. Jehan escolhe uma mesa entre as estantes, olha em volta e baixa a voz.",
+      {
+        "quem": "jehan",
+        "texto": "Eu vou te contar o que sei, e você acredita no que quiser. Provavelmente você viu um fantasma. Não precisa acreditar."
+      },
+      {
+        "quem": "jehan",
+        "texto": "A esposa do fundador do hotel morreu aqui, faz muito tempo. E muita gente jura que já viu essa mulher pelos corredores."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Ela se chama Elisabeta. Mas por que ela me atacaria?"
+      },
+      {
+        "quem": "jehan",
+        "texto": "Ninguém sabe se foi ataque ou se ela estava assustada. Quem morre cedo demais às vezes não entende que morreu."
+      },
+      {
+        "quem": "thiago",
+        "texto": "E o fundador? Tem a ver com a Mavis?"
+      },
+      "Jehan desvia o olhar por um segundo.",
+      {
+        "quem": "jehan",
+        "texto": "Isso você vai entender melhor no Baile. Não sou eu quem conta."
+      },
+      "Passos leves entre as estantes. Enola aparece com a coruja no ombro, uma mão na cintura.",
+      {
+        "quem": "enola",
+        "texto": "Jehan. Pare de assustar os hóspedes. Isto não está certo."
+      },
+      {
+        "quem": "jehan",
+        "texto": "Dona Enola, eu só..."
+      },
+      {
+        "quem": "enola",
+        "texto": "Não confie em tudo que ele diz, meu jovem. Esta casa tem histórias demais e prudência de menos."
+      },
+      {
+        "quem": "jehan",
+        "texto": "Desculpa, Enola. (para Thiago) Por enquanto é só. Chega desse assunto. Eu tenho que voltar aos meus afazeres."
+      },
+      {
+        "quem": "enola",
+        "texto": "E a biblioteca vai fechar. Já passou da hora. Boa noite, jovem Thiago."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "a_fim",
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "a_fim",
+    "chegada": {
+      "flags": {
+        "pos_estado": "concluido",
+        "caminho_fim": "A",
+        "baile_mavis_a": true,
+        "lugar": "suite14"
+      },
+      "tempo": 15
+    },
+    "narrativa": [
+      "Jehan acompanha você até a porta da suíte, em silêncio, com as mãos nos bolsos.",
+      {
+        "quem": "jehan",
+        "texto": "Toma cuidado, tá? Quando as pessoas aqui sabem demais, começam a procurar demais."
+      },
+      {
+        "estilo": "pensamento",
+        "texto": "A história tinha buracos. Mas os buracos têm formato."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Missão concluída: <b>Os Contos de Jehan</b> (Caminho A). O Caminho B ficou fechado para você."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "suite14"
+  },
+  {
+    "id": "b_enola",
+    "chegada": {
+      "flags": {
+        "caminho_escolhido": true,
+        "caminho": "B"
+      },
+      "relacoes": {
+        "enola": {
+          "afeto": -2
+        }
+      },
+      "tempo": 12,
+      "tirar_marcadores_texto": [
+        {
+          "area": "biblioteca",
+          "texto": "Investigar a história de Elisabeta"
+        },
+        {
+          "area": "bar",
+          "texto": "Conversar com Jehan (à noite)"
+        }
+      ]
+    },
+    "narrativa": [
+      "Você chega à biblioteca com uma pergunta guardada no bolso. Enola está atrás do balcão, com a coruja no ombro e um livro aberto.",
+      {
+        "quem": "thiago",
+        "texto": "Enola, eu queria ler sobre a história do hotel. Sobre quem o fundou."
+      },
+      "Ela te olha por cima dos óculos, demora, e por fim aponta uma prateleira baixa, atrás do mapa.",
+      {
+        "quem": "enola",
+        "texto": "Capa cinza, sem título. Eu não vou ajudar a ler. Também não vou impedir."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "b_enola2",
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "b_enola2",
+    "chegada": {
+      "barras": {
+        "sanidade": -3
+      },
+      "tempo": 90
+    },
+    "narrativa": [
+      "Você leva o livro cinza para uma mesa no fundo e lê por horas, até a luz amarelar nas janelas.",
+      "É a crônica dos fundadores do hotel. No meio dela, uma linha curta e seca: a esposa do fundador morreu na própria casa. Os parágrafos seguintes foram riscados com tinta preta.",
+      {
+        "estilo": "pensamento",
+        "texto": "Ela morreu. Então quem tocava piano naquela noite?"
+      },
+      "Você devolve o livro à prateleira e decide perguntar a quem mais deveria saber: Mavis e Jonathan, no hall."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "b_hall",
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "b_hall",
+    "chegada": {
+      "relacoes": {
+        "mavis": {
+          "afeto": -8
+        },
+        "jonathan": {
+          "afeto": -8
+        }
+      },
+      "barras": {
+        "sanidade": -4,
+        "suspeita": 5
+      },
+      "flags": {
+        "b_mentiroso": true
+      },
+      "tempo": 25
+    },
+    "narrativa": [
+      "Mavis e Jonathan estão no hall, lado a lado, conferindo uma prancheta. Os dois levantam a cabeça quando você chega.",
+      {
+        "quem": "thiago",
+        "texto": "Preciso contar uma coisa. Eu vi a mulher do piano. Ela me atacou. Foi assim que eu fui parar na clínica."
+      },
+      "Você mostra o curativo no ombro.",
+      {
+        "quem": "mavis",
+        "texto": "Mulher do piano? Você descreveu ela?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Pálida, de vestido branco. O quadro aqui do hall: era ela."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Ela é minha mãe, Thiago. E ela está morta. Você tem como provar?"
+      },
+      "Você puxa a atadura para mostrar o machucado. Debaixo dela, a pele está lisa. Sem cicatriz, sem vermelhidão, sem nada.",
+      {
+        "quem": "thiago",
+        "texto": "Mas... estava aqui. Eu juro que estava."
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Isso está errado. Machucado nenhum some assim."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Se você queria chamar atenção, escolheu um assunto péssimo."
+      },
+      "Os dois trocam um olhar e se afastam, sem dizer mais nada. Você passa a ser, para o hotel, o hóspede mentiroso.",
+      {
+        "texto": "Uma sombra baixa se encosta na sua perna. É a Maya, de focinho erguido, e você faz um carinho nela. É a única que não duvida de você.",
+        "se": {
+          "flag": "maya_vista"
+        }
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "b_fim",
+    "fundo": "hall"
+  },
+  {
+    "id": "b_fim",
+    "chegada": {
+      "flags": {
+        "pos_estado": "concluido",
+        "caminho_fim": "B",
+        "lugar": "hall"
+      },
+      "tempo": 3
+    },
+    "narrativa": [
+      {
+        "estilo": "sistema",
+        "texto": "Missão concluída: <b>Sozinho no Escuro</b> (Caminho B). O Caminho A ficou fechado para você. A relação com Mavis e Jonathan caiu."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_hall",
+    "fundo": "hall"
+  },
+  {
+    "id": "roupa_bar",
+    "chegada": {
+      "flags": {
+        "roupa_ini": true
+      },
+      "tirar_marcadores_texto": [
+        {
+          "area": "bar",
+          "texto": "Louise e Gabriel no bar (convite do Baile)"
+        }
+      ],
+      "tempo": 15
+    },
+    "narrativa": [
+      {
+        "texto": "Jehan desliza uma bebida pelo balcão. “Relaxa. Isso tudo vai passar.”",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "A"
+        }
+      },
+      {
+        "texto": "Você se senta e diz a Jehan que investigou por conta própria e que o machucado sumiu. Ele fica assustado. “Cara... você devia ter conversado comigo.” E sai para servir outra mesa.",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "B"
+        }
+      },
+      "Na mesa ao lado, Louise e Gabriel brindam com um papel dourado na mão.",
+      {
+        "quem": "louise",
+        "texto": "Thiago! Vem cá. Olha o que chegou: o convite do Baile!"
+      },
+      {
+        "quem": "thiago",
+        "texto": "A Mavis e o Jonathan comentaram comigo. Vocês já têm roupa?"
+      },
+      {
+        "quem": "gabriel",
+        "texto": "Claro. E você? Já tem a sua?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Só tenho esta aqui. Mais algumas peças."
+      },
+      {
+        "quem": "louise",
+        "texto": "Então venha comigo. Talvez uma roupa do Gabriel ajude."
+      },
+      {
+        "quem": "gabriel",
+        "texto": "Verdade. Você me ajudou com o vestido, é o mínimo."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "roupa_quarto",
+    "fundo": "bar"
+  },
+  {
+    "id": "roupa_quarto",
+    "narrativa": [
+      "O quarto dos Bellacourt cheira a perfume caro. Louise abre o armário de Gabriel como quem abre um cofre.",
+      {
+        "quem": "louise",
+        "texto": "Experimente. A roupa que você veste diz para o hotel quem você quer ser."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Cada peça muda a relação com certas pessoas. Escolha com calma."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "roupa_formal",
+        "texto": "O traje formal azul-noite",
+        "destino": "roupa_fim",
+        "efeitos": {
+          "flags": {
+            "traje_baile": "formal"
+          },
+          "relacoes": {
+            "jonathan": {
+              "afeto": 4
+            },
+            "gabriel": {
+              "afeto": 4
+            },
+            "louise": {
+              "afeto": 2
+            }
+          }
+        }
+      },
+      {
+        "id": "roupa_ousada",
+        "texto": "O casaco de veludo vinho, de gola alta",
+        "destino": "roupa_fim",
+        "efeitos": {
+          "flags": {
+            "traje_baile": "ousado"
+          },
+          "relacoes": {
+            "louise": {
+              "afeto": 6
+            },
+            "nix": {
+              "afeto": 3
+            },
+            "jonathan": {
+              "afeto": -3
+            }
+          }
+        }
+      },
+      {
+        "id": "roupa_simples",
+        "texto": "O terno cinza, discreto",
+        "destino": "roupa_fim",
+        "efeitos": {
+          "flags": {
+            "traje_baile": "simples"
+          },
+          "relacoes": {
+            "mavis": {
+              "afeto": 3
+            },
+            "arthur": {
+              "afeto": 2
+            }
+          }
+        }
+      }
+    ],
+    "fundo": "suite14"
+  },
+  {
+    "id": "roupa_fim",
+    "chegada": {
+      "flags": {
+        "roupa_estado": "concluido",
+        "lugar": "bar"
+      },
+      "marcadores": [
+        {
+          "area": "hall",
+          "texto": "Jonathan quer falar com você (a lista)"
+        }
+      ],
+      "tempo": 15
+    },
+    "narrativa": [
+      "Você se olha no espelho. A peça serve como se tivesse sido feita para você.",
+      {
+        "quem": "gabriel",
+        "texto": "Essa. Pode ficar com ela. É um presente."
+      },
+      {
+        "quem": "louise",
+        "texto": "E não amasse. Amassar roupa de baile é pior do que roubar vestido."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você ganhou a <b>roupa do Baile</b>. Duas novas coisas surgiram: uma conversa com o <b>Jonathan</b> no hall e uma noite tranquila com a <b>Mavis</b> (à noite, no quarto)."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_bar",
+    "fundo": "suite14"
+  },
+  {
+    "id": "teto_jonathan",
+    "chegada": {
+      "flags": {
+        "teto_ini": true,
+        "pal_perdido": true
+      },
+      "marcadores": [
+        {
+          "area": "biblioteca",
+          "texto": "Pedir o frasco ao Senhor Pálido (para o Jonathan)"
+        }
+      ],
+      "tirar_marcadores_texto": [
+        {
+          "area": "hall",
+          "texto": "Jonathan quer falar com você (a lista)"
+        }
+      ],
+      "tempo": 6
+    },
+    "narrativa": [
+      "Jonathan está de pé no hall, com uma lista de convidados na mão. Quando você passa, ele não disfarça: a lista tem o seu nome, riscado de vermelho.",
+      {
+        "quem": "thiago",
+        "texto": "Jonathan... por que o meu nome está riscado de vermelho?"
+      },
+      {
+        "texto": "“Então, você já sabe: vai ter um baile.” Ele sorri de leve, sem calor.",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "A"
+        }
+      },
+      {
+        "texto": "Ele não olha nos olhos. “Depois do que você falou da Mavis, eu não tenho muito motivo para te ajudar.”",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "B"
+        }
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Mas atingimos a cota máxima. Você não vai poder participar."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Como assim? Eu queria muito participar."
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Existe uma forma. Se você me fizer um servicinho, eu consigo o seu convite."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Que serviço?"
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Eu preciso de um frasco com o Senhor Pálido. Um tempero especial para as bebidas do Baile. É coisa de organizador. Peça a ele, diga que fui eu que mandei."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_hall",
+    "fundo": "hall"
+  },
+  {
+    "id": "teto_pal",
+    "chegada": {
+      "barras": {
+        "sanidade": -4
+      },
+      "tempo": 15
+    },
+    "narrativa": [
+      "O Senhor Pálido está na mesa de sempre, de abajur verde, com um livro aberto. Você se senta à frente dele.",
+      {
+        "quem": "thiago",
+        "texto": "Boa tarde, Senhor Pálido. Está lendo o quê?"
+      },
+      {
+        "quem": "nosferatu",
+        "texto": "Nada que valha a pena contar. E você, rapaz, o que quer?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Preciso da sua ajuda. O Jonathan disse que eu podia pegar um frasco com o senhor. É para o Baile."
+      },
+      "Ele não levanta os olhos do livro.",
+      {
+        "quem": "nosferatu",
+        "texto": "Eu não vou ajudar ele com isso. Eu já falei."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu preciso disso."
+      },
+      "Então ele levanta o rosto. Os olhos estão vermelhos. A voz engrossa, e o ar da biblioteca esfria.",
+      {
+        "quem": "nosferatu",
+        "texto": "Eu já disse que não."
+      },
+      "Você sente o corpo inteiro encolher. A coruja da Enola abre as asas, de longe."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "teto_pal_a",
+        "texto": "“Ok, obrigado.” Levantar e ir embora",
+        "destino": "teto_volta"
+      },
+      {
+        "id": "teto_pal_b",
+        "texto": "Segurar as mãos dele: “Por favor, sem isso eu não consigo ir ao Baile.”",
+        "destino": "teto_pal_b"
+      }
+    ],
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "teto_pal_b",
+    "chegada": {
+      "barras": {
+        "sanidade": -6,
+        "suspeita": 3
+      },
+      "relacoes": {
+        "nosferatu": {
+          "afeto": -3
+        }
+      },
+      "flags": {
+        "pal_assustado": true
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      "Você segura as mãos dele. São geladas como pedra de fonte.",
+      {
+        "quem": "nosferatu",
+        "texto": "Eu disse NÃO."
+      },
+      "A voz dele cresce até encher a biblioteca inteira, e as lâmpadas verdes estalam. Você solta as mãos, recua, e quase derruba a cadeira."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "teto_volta",
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "teto_volta",
+    "chegada": {
+      "flags": {
+        "teto_pal_feito": true,
+        "pal_assustado": true
+      },
+      "tirar_marcadores_texto": [
+        {
+          "area": "biblioteca",
+          "texto": "Pedir o frasco ao Senhor Pálido (para o Jonathan)"
+        }
+      ],
+      "marcadores": [
+        {
+          "area": "hall",
+          "texto": "Contar ao Jonathan que não conseguiu o frasco"
+        }
+      ],
+      "tempo": 3
+    },
+    "narrativa": [
+      "Você deixa a biblioteca com as pernas moles. O frasco não veio e não vai vir.",
+      {
+        "estilo": "pensamento",
+        "texto": "Eu preciso contar ao Jonathan."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_biblioteca",
+    "fundo": "biblioteca"
+  },
+  {
+    "id": "teto_fim",
+    "chegada": {
+      "flags": {
+        "teto_fim": true,
+        "teto_estado": "falhou",
+        "nix_r_aberta": true
+      },
+      "barras": {
+        "sanidade": -3
+      },
+      "tirar_marcadores_texto": [
+        {
+          "area": "hall",
+          "texto": "Contar ao Jonathan que não conseguiu o frasco"
+        }
+      ],
+      "marcadores": [
+        {
+          "area": "refeitorio",
+          "texto": "Nix está comendo (nos horários de refeição)"
+        }
+      ],
+      "tempo": 5
+    },
+    "narrativa": [
+      "Jonathan te espera no hall. Antes que você diga qualquer coisa, ele lê no seu rosto.",
+      {
+        "quem": "thiago",
+        "texto": "Não consegui o frasco."
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Sinto muito. Obrigado por tentar, mas você não vai ao Baile."
+      },
+      "Ele risca o último pedaço do seu nome na lista. Você fica parado ali por um tempo, olhando o chão quadriculado.",
+      {
+        "estilo": "sistema",
+        "texto": "Você <b>não ganhou o convite</b>. A única forma de entrar no Baile agora é de penetra."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_hall",
+    "fundo": "hall"
+  },
+  {
+    "id": "nix_r_refeitorio",
+    "chegada": {
+      "flags": {
+        "nix_r_ini": false
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      "A Nix está sozinha numa ponta do refeitório, comendo devagar, com o ar de quem tem um assunto na ponta da língua. Ela te vê.",
+      {
+        "quem": "nix",
+        "texto": "E aí, Thiago. Animado para o Baile?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu não vou. O meu nome não está na lista."
+      },
+      {
+        "quem": "nix",
+        "texto": "Por quê? O que aconteceu?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "A cota acabou. O Jonathan riscou o meu nome."
+      },
+      "Ela apoia o queixo na mão e sorri de lado.",
+      {
+        "quem": "nix",
+        "texto": "Se você me ajudar com uma coisa, eu consigo te fazer entrar."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Com o quê?"
+      },
+      {
+        "quem": "nix",
+        "texto": "Estou na dúvida de qual vestido eu vou. Você me ajuda?"
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "nix_r_sim",
+        "texto": "“Claro. Eu te ajudo.”",
+        "destino": "nix_r_quarto",
+        "efeitos": {
+          "relacoes": {
+            "nix": {
+              "afeto": 4
+            }
+          }
+        }
+      },
+      {
+        "id": "nix_r_nao",
+        "texto": "“Agora não consigo. Mais tarde.”",
+        "destino": "hub_refeitorio"
+      }
+    ],
+    "fundo": "refeitorio"
+  },
+  {
+    "id": "nix_r_quarto",
+    "chegada": {
+      "flags": {
+        "nix_r_ini": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "tempo": 5
+    },
+    "narrativa": [
+      "Ela leva você por um corredor que você nunca viu, e abre uma porta marcada com uma placa discreta: “Somente funcionários”.",
+      {
+        "estilo": "sistema",
+        "texto": "Você entrou na <b>área dos funcionários</b>. Ela só abre com a permissão de alguém daqui, e vai fechar de novo quando você sair."
+      },
+      "O quarto da Nix é maior do que o seu: cama de casal com colcha vinho, um espelho de corpo inteiro, uma penteadeira cheia de frascos e um perfume doce que você não consegue nomear.",
+      {
+        "quem": "nix",
+        "texto": "Me ajuda mesmo?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Ajudo."
+      },
+      "Ela estende dois vestidos sobre a cama: um preto, simples e comprido, e um vermelho, de decote fundo.",
+      {
+        "quem": "nix",
+        "texto": "Qual?"
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "nix_v_preto",
+        "texto": "Apontar o vestido preto",
+        "destino": "nix_r_vestido",
+        "efeitos": {
+          "flags": {
+            "nix_vestido": "preto"
+          }
+        }
+      },
+      {
+        "id": "nix_v_vermelho",
+        "texto": "Apontar o vestido vermelho",
+        "destino": "nix_r_vestido",
+        "efeitos": {
+          "flags": {
+            "nix_vestido": "vermelho"
+          }
+        }
+      }
+    ],
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_r_vestido",
+    "chegada": {
+      "relacoes": {
+        "nix": {
+          "afeto": 6
+        }
+      },
+      "barras": {
+        "sanidade": 2
+      },
+      "tempo": 20
+    },
+    "narrativa": [
+      {
+        "quem": "nix",
+        "texto": "Boa escolha."
+      },
+      "E, sem aviso, ela começa a tirar a roupa. Você sente o rosto esquentar e vira os olhos para o teto, depois para o chão, depois para nada. Ela é uma súcubo, você lembra tarde demais.",
+      "Quando olha de novo, ela está de lingerie preta, muito segura de si, e você fica paralisado.",
+      "Ela se aproxima, dá um selinho rápido nos seus lábios e sorri.",
+      {
+        "quem": "nix",
+        "texto": "Nunca viu uma mulher assim?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Não."
+      },
+      "Ela ri, baixinho, e veste o vestido que você escolheu.",
+      {
+        "texto": "O preto cai como uma sombra, discreto e perigoso.",
+        "se": {
+          "flag": "nix_vestido",
+          "valor": "preto"
+        }
+      },
+      {
+        "texto": "O vermelho acende o quarto inteiro, como uma brasa.",
+        "se": {
+          "flag": "nix_vestido",
+          "valor": "vermelho"
+        }
+      },
+      {
+        "quem": "nix",
+        "texto": "Me ajuda com o zíper? Atrás."
+      },
+      "Você puxa o zíper devagar, com dedos que não sabem onde pousar. Ela olha para você pelo espelho.",
+      {
+        "quem": "nix",
+        "texto": "Ficou bom mesmo?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Ficou."
+      },
+      "Outro selinho. Mais longo.",
+      {
+        "quem": "nix",
+        "texto": "Esteja na porta de entrada do salão de festas às sete da noite, no dia do Baile. Você entra comigo."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Obrigado, Nix."
+      },
+      "Ela dá mais um beijo no seu rosto, e você sai do quarto todo nervoso."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "nix_r_saida",
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_r_saida",
+    "chegada": {
+      "flags": {
+        "nix_r_estado": "concluido",
+        "nix_dia": "@dia",
+        "lugar": "refeitorio"
+      },
+      "tirar_marcadores_texto": [
+        {
+          "area": "refeitorio",
+          "texto": "Nix está comendo (nos horários de refeição)"
+        }
+      ],
+      "marcadores": [
+        {
+          "area": "salao_festas",
+          "texto": "Nix espera na porta do Baile (19h, depois que o dia virar)"
+        },
+        {
+          "area": "bar",
+          "texto": "O bar à noite (a Eugénie sumiu)"
+        }
+      ],
+      "tempo": 5
+    },
+    "narrativa": [
+      "Você está sozinho no corredor da área dos funcionários, pela primeira vez. Paredes sem quadros, portas sem número, uma luz amarela que não esquenta.",
+      "De longe vêm latidos curtos. Você pensa na Maya e segue o som por alguns passos. Ao dobrar a esquina, não há nada: só o chão limpo e uma porta fechada.",
+      "Os latidos param. Você vira para voltar e vê, no fim do corredor, uma gata branca de olhos azuis, sentada no meio da luz. A Aurora.",
+      "Ela te olha por um segundo, entra na sombra de uma porta aberta e desaparece como se o escuro a tivesse engolido.",
+      {
+        "estilo": "pensamento",
+        "texto": "A Maya não estava aqui. E a Aurora nunca esteve."
+      },
+      "Uma funcionária que você não conhece te conduz de volta ao refeitório, e a porta se tranca atrás de você com um estalo.",
+      {
+        "estilo": "sistema",
+        "texto": "A área dos funcionários <b>fechou de novo</b>. Missão concluída: <b>Roupa do Baile da Nix</b>. Na noite anterior ao Baile, o <b>bar</b> pode ter novidades. No dia do Baile, esteja no <b>salão de festas às 19h</b>."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Para o Baile, você ainda precisa ter feito a <b>2ª missão do Arthur</b> (10 fragmentos do Homem das Faixas).",
+        "se": {
+          "flag": "inv2_estado",
+          "diferente": "concluida"
+        }
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_refeitorio",
+    "fundo": "refeitorio"
+  },
+  {
+    "id": "eug_bar",
+    "chegada": {
+      "flags": {
+        "eug_bar": true
+      },
+      "tirar_marcadores_texto": [
+        {
+          "area": "bar",
+          "texto": "O bar à noite (a Eugénie sumiu)"
+        }
+      ],
+      "relacoes": {
+        "arthur": {
+          "afeto": 2
+        }
+      },
+      "barras": {
+        "sanidade": -2
+      },
+      "tempo": 25
+    },
+    "narrativa": [
+      "Quase todos os hóspedes estão no bar hoje: Arthur com o caderno, Louise e Gabriel num sofá, e outros que você só conhece de vista. Jehan serve em silêncio.",
+      {
+        "quem": "louise",
+        "texto": "Thiago! Até que enfim. Você viu a Eugénie?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Não vejo faz tempo. Desde o dia da cozinha."
+      },
+      {
+        "quem": "gabriel",
+        "texto": "Ninguém vê. Faz dias que a mesa dela no refeitório está vazia."
+      },
+      {
+        "quem": "arthur",
+        "texto": "Eu já anotei. Foi a última vez que alguém a viu, entrando na cozinha trancada. Não é a primeira vez que alguém some neste hotel."
+      },
+      "Um silêncio se espalha pelo bar. Todos acham isso estranho, e ninguém diz mais nada."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "bar_base",
+    "fundo": "bar"
+  },
+  {
+    "id": "lua_quarto",
+    "narrativa": [
+      "Quando você abre a porta da suíte, uma gata branca está deitada no meio da sua cama, de olhos azuis abertos. É a Aurora.",
+      "Ela pula no chão, passa entre as suas pernas e sai pelo corredor, sem pressa, olhando para trás de vez em quando para ver se você vem."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "lua_seguir",
+        "texto": "Seguir a Aurora",
+        "destino": "lua_sacada",
+        "efeitos": {
+          "tempo": 8
+        }
+      },
+      {
+        "id": "lua_ficar",
+        "texto": "Deixar a gata ir embora e ficar no quarto",
+        "destino": "hub_suite14"
+      }
+    ],
+    "fundo": "suite14"
+  },
+  {
+    "id": "lua_sacada",
+    "chegada": {
+      "flags": {
+        "lua_feito": true,
+        "lugar": "suite14"
+      },
+      "relacoes": {
+        "mavis": {
+          "afeto": 5
+        },
+        "jonathan": {
+          "afeto": -5
+        },
+        "aurora": {
+          "afeto": 3
+        }
+      },
+      "barras": {
+        "sanidade": 3
+      },
+      "tempo": 40
+    },
+    "narrativa": [
+      "Ela leva você a uma sacada que você nunca tinha visto. A lua é enorme e redonda, quase cristal. Mavis está de costas, apoiada no parapeito. Aurora sobe no mármore e se senta.",
+      {
+        "quem": "mavis",
+        "texto": "Aurora gosta de vir aqui. Ela tem um jeito de achar quem está precisando de companhia."
+      },
+      {
+        "texto": "“Eu descobri algumas coisas desde aquela noite,” você diz. “Mas prefiro não falar nisso agora.” Ela te olha por um instante. “Tudo bem.”",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "A"
+        }
+      },
+      {
+        "texto": "“Mavis... eu queria pedir desculpa. Este lugar está me deixando louco.” Ela suspira, ainda fria. “Eu sei o que existe aqui. Provavelmente alguém está te atormentando. Acontece com pessoas boas.” Quase sorri. “Tudo bem.”",
+        "se": {
+          "flag": "caminho_fim",
+          "valor": "B"
+        }
+      },
+      {
+        "quem": "thiago",
+        "texto": "Esse lugar é esquisito. Coisas estranhas acontecem."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Pessoas boas acabam ficando estranhas aqui dentro."
+      },
+      "Ela muda de assunto, como quem fecha uma porta com cuidado.",
+      {
+        "quem": "mavis",
+        "texto": "Vai ter um baile, sabia?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu ouvi falar."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Você sabe dançar?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Nem um pouco."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Eu te ensino. Vem. Põe a mão aqui. Um, dois, três..."
+      },
+      "Você pisa no pé dela na primeira volta, e na segunda.",
+      {
+        "quem": "thiago",
+        "texto": "Desculpa!"
+      },
+      {
+        "quem": "mavis",
+        "texto": "Está indo bem. Devagar."
+      },
+      "Aurora observa os dois do parapeito, de olhos azuis muito abertos. Passos pesados vêm da porta da sacada.",
+      {
+        "quem": "jonathan",
+        "texto": "Mavis. Já é tarde."
+      },
+      "Mavis dá um sorrisinho sem graça. Aurora salta, arranha a perna de Jonathan, e ele a empurra com o pé.",
+      {
+        "quem": "mavis",
+        "texto": "Aurora, não faça isso. Jonathan, também não precisava disso."
+      },
+      {
+        "quem": "jonathan",
+        "texto": "Ela me arranhou."
+      },
+      {
+        "quem": "mavis",
+        "texto": "Eu estava ensinando o Thiago a dançar. Ele não sabe, mas acho que já está tarde. Boa noite."
+      },
+      "Mavis pega a gata e sai. Quando você faz menção de segui-la, Jonathan põe a mão aberta no seu peito.",
+      {
+        "quem": "jonathan",
+        "texto": "Fique longe da minha noiva."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_nix_porta",
+    "chegada": {
+      "flags": {
+        "baile_penetra": true
+      },
+      "relacoes": {
+        "nix": {
+          "afeto": 6
+        }
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      "Às sete em ponto você já está pronto. Vai ao quarto, se arruma com a roupa do Baile e desce até o salão.",
+      {
+        "texto": "O terno formal azul-noite cai como se tivesse nascido em você.",
+        "se": {
+          "flag": "traje_baile",
+          "valor": "formal"
+        }
+      },
+      {
+        "texto": "O casaco de veludo vinho de gola alta chama atenção demais, e você sabe disso.",
+        "se": {
+          "flag": "traje_baile",
+          "valor": "ousado"
+        }
+      },
+      {
+        "texto": "O terno cinza, discreto, te deixa quase invisível.",
+        "se": {
+          "flag": "traje_baile",
+          "valor": "simples"
+        }
+      },
+      "A Nix está encostada ao lado das portas do salão, deslumbrante.",
+      {
+        "texto": "O vestido preto escorre pelo corpo dela como tinta.",
+        "se": {
+          "flag": "nix_vestido",
+          "valor": "preto"
+        }
+      },
+      {
+        "texto": "O vestido vermelho pega fogo sob os lustres.",
+        "se": {
+          "flag": "nix_vestido",
+          "valor": "vermelho"
+        }
+      },
+      {
+        "quem": "nix",
+        "texto": "Você veio."
+      },
+      "Ela puxa você pela gola, sorri, e te beija de verdade, dessa vez um beijo demorado, que te deixa sem chão.",
+      {
+        "quem": "nix",
+        "texto": "Eu vou distrair o Jonathan. Você entra."
+      },
+      "Ela atravessa o corredor, chama Jonathan pelo nome e o puxa pelo braço para conversar. Mavis se junta aos dois, intrigada. As costas deles estão para a porta.",
+      "Você respira fundo, empurra a porta com a ponta dos dedos e entra de penetra. A música já começou, e o salão inteiro brilha."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "baile_nix_fim",
+    "fundo": "salao_festas"
+  },
+  {
+    "id": "baile_nix_fim",
+    "chegada": {
+      "flags": {
+        "baile_inicio": true,
+        "lugar": "salao_festas"
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      "As luzes, as vozes e as risadas se misturam. Você pisa no piso quadriculado, que brilha como água escura. O Baile da Fundação começou.",
+      {
+        "estilo": "sistema",
+        "texto": "<b>FIM DA PARTE JOGÁVEL (versão 1.6.0).</b> Você entrou no Baile de penetra, mas o salão ainda está sendo preparado: o <b>Baile da Fundação</b> será o próximo capítulo. Seu progresso foi salvo e você pode continuar explorando o hotel."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_salao_festas",
+    "fundo": "salao_festas"
   }
 ]
