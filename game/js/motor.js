@@ -647,8 +647,22 @@ function mostrarTracos(cena) {
 /* ----- salvar / continuar / recomeçar (gaveta do navegador — rápido) -----
  * Dois lugares: "hotel_save" (botão Salvar) e "hotel_auto" (automático, toda vez
  * que Thiago chega a um lugar do mapa). Carregar usa o mais recente. */
+/* GERACAO_SAVE: sobe quando uma atualização muda a história tanto que saves antigos
+ * não fazem mais sentido (v1.6.5: Ato 1 refeito até a porta do Baile). Save de geração
+ * antiga é apagado ao abrir o jogo e a pessoa recomeça do início. */
+const GERACAO_SAVE = 2;
+function limparSavesAntigos() {
+  let apagou = false;
+  ["hotel_save", "hotel_auto"].forEach(chave => {
+    try {
+      const d = JSON.parse(localStorage.getItem(chave));
+      if (d && d.geracao !== GERACAO_SAVE) { localStorage.removeItem(chave); apagou = true; }
+    } catch (e) { try { localStorage.removeItem(chave); } catch (e2) {} }
+  });
+  return apagou;
+}
 function lerSave(chave) {
-  try { const d = JSON.parse(localStorage.getItem(chave)); return (d && d.estado && d.cenaAtual) ? d : null; }
+  try { const d = JSON.parse(localStorage.getItem(chave)); return (d && d.estado && d.cenaAtual && d.geracao === GERACAO_SAVE) ? d : null; }
   catch (e) { return null; }
 }
 function ultimoSave() {
@@ -665,13 +679,13 @@ function descreverSave(d) {
 }
 function salvar() {
   try {
-    localStorage.setItem("hotel_save", JSON.stringify({ estado, cenaAtual, quando: Date.now() }));
+    localStorage.setItem("hotel_save", JSON.stringify({ estado, cenaAtual, quando: Date.now(), geracao: GERACAO_SAVE }));
     aviso("jogo salvo (neste computador)");
   } catch (e) { aviso("não foi possível salvar aqui"); }
 }
 function autoSalvar() {
   try {
-    localStorage.setItem("hotel_auto", JSON.stringify({ estado, cenaAtual, quando: Date.now() }));
+    localStorage.setItem("hotel_auto", JSON.stringify({ estado, cenaAtual, quando: Date.now(), geracao: GERACAO_SAVE }));
     const ind = document.getElementById("salvo-ind");
     if (ind) { ind.classList.add("ligado"); clearTimeout(autoSalvar._t); autoSalvar._t = setTimeout(() => ind.classList.remove("ligado"), 1800); }
   } catch (e) {}
@@ -699,7 +713,7 @@ function reiniciar() {
 // guardado em outro lugar, e usado para continuar em qualquer computador.
 function exportarSave() {
   const nome = (estado.flags && estado.flags.nome) ? estado.flags.nome : "jogo";
-  const dados = JSON.stringify({ estado, cenaAtual }, null, 2);
+  const dados = JSON.stringify({ estado, cenaAtual, geracao: GERACAO_SAVE }, null, 2);
   const blob = new Blob([dados], { type: "application/json" });
   const url = URL.createObjectURL(blob);
 
@@ -728,6 +742,7 @@ function importarSave() {
       try {
         const dados = JSON.parse(leitor.result);
         if (!dados.estado || !dados.cenaAtual) throw new Error("arquivo inválido");
+        if (dados.geracao !== GERACAO_SAVE) { aviso("este save é de uma versão antiga e não funciona mais. Comece de novo."); return; }
         estado = migrarEstado(dados.estado);
         esconderTitulo();
         mostrarCena(dados.cenaAtual, true);

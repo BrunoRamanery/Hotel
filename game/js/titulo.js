@@ -26,6 +26,10 @@ function esconderTitulo() {
 }
 
 function atualizarMenuTitulo() {
+  if (limparSavesAntigos()) {
+    const av = document.getElementById("t-carregar-info");
+    setTimeout(() => aviso("O jogo foi atualizado e a história mudou. Seu save antigo foi apagado: comece de novo!"), 400);
+  }
   const save = ultimoSave();
   const info = document.getElementById("t-carregar-info");
   info.textContent = descreverSave(save);
