@@ -42,6 +42,7 @@ const PERSONAGENS = {
   lagarto_calmo: { nome: "Heitor", retrato: "img/retratos/homem_lagarto_calmo.jpg" },
   enola:    { nome: "Enola",    retrato: "img/retratos/enola.jpg" },
   nosferatu:{ nome: "Senhor Pálido",retrato: "img/retratos/nosferatu.jpg" },
+  nosferatu_vermelho: { nome: "Senhor Pálido", retrato: "img/retratos/nosferatu_vermelho.jpg" },
   homem_invisivel: { nome: "Homem das Faixas", retrato: "img/retratos/homem_invisivel.jpg" },
   vovo:     { nome: "Vovó",     retrato: "img/retratos/vovo.jpg" },
   jehan:    { nome: "Jehan",    retrato: "img/retratos/jehan.jpg" },

@@ -618,7 +618,7 @@ FUNDOS = {
  "c04b_chegada":"portao", "c05_porteiro":"portao", "c05b_porteiro_fim":"portao",
  "c06_sorteio":"hall", "c06_recepcao":"hall", "c06_regras":"hall", "c07_elevador":"hall",
  "c08_suite":"suite14", "c08b_suspeita":"suite14", "c09_jantar":"suite14", "c10_fome":"suite14", "c10_espelho":"suite14",
- "c11_musica":"sala_musica", "c11a_piano":"sala_musica", "c11a_pos":"sala_musica", "c11a_acorda":"suite14",
+ "c11_musica":"sala_musica", "c11a_piano":"cena_piano", "c11a_pos":"sala_musica", "c11a_acorda":"suite14",
  "c11b_telefone":"suite14", "c11b_lily":"suite14", "c11b_lily_fim":"suite14",
  "c12_sonho":None, "c13_despertar":"suite14", "c14_retrato":"corredor",
  "c15_refeitorio":"refeitorio", "c16_arthur":"refeitorio", "c16_casal":"refeitorio", "c16_eugenie":"refeitorio",

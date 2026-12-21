@@ -4693,7 +4693,7 @@
       "raiz": true
     },
     "destino_auto": "manha_ferido",
-    "fundo": "suite14"
+    "fundo": "cena_perseguicao"
   },
   {
     "id": "manha_ferido",
@@ -11597,7 +11597,7 @@
         }
       }
     ],
-    "fundo": "suite14"
+    "fundo": "quarto_bellacourt"
   },
   {
     "id": "roupa_fim",
@@ -11701,7 +11701,7 @@
       "raiz": true
     },
     "destino_auto": "hub_hall",
-    "fundo": "hall"
+    "fundo": "cena_jonathan_lista"
   },
   {
     "id": "teto_pal",
@@ -11778,7 +11778,7 @@
     "narrativa": [
       "Você segura as mãos dele. São geladas como pedra de fonte.",
       {
-        "quem": "nosferatu",
+        "quem": "nosferatu_vermelho",
         "texto": "Eu disse NÃO."
       },
       "A voz dele cresce até encher a biblioteca inteira, e as lâmpadas verdes estalam. Você solta as mãos, recua, e quase derruba a cadeira."
@@ -11787,7 +11787,7 @@
       "raiz": true
     },
     "destino_auto": "teto_volta",
-    "fundo": "biblioteca"
+    "fundo": "cena_palido_furioso"
   },
   {
     "id": "teto_volta",
@@ -12120,7 +12120,7 @@
       "raiz": true
     },
     "destino_auto": "hub_refeitorio",
-    "fundo": "area_funcionarios"
+    "fundo": "cena_aurora_sombra"
   },
   {
     "id": "eug_bar",
@@ -12305,7 +12305,7 @@
       "raiz": true
     },
     "destino_auto": "hub_suite14",
-    "fundo": "sacada"
+    "fundo": "cena_danca_mavis"
   },
   {
     "id": "baile_nix_porta",
@@ -12745,7 +12745,7 @@
       "raiz": true
     },
     "destino_auto": "nix_bar_fim",
-    "fundo": "area_funcionarios"
+    "fundo": "cena_mordomo_porta"
   },
   {
     "id": "nix_bar_fim",
