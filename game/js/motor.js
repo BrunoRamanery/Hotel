@@ -771,6 +771,10 @@ function alternarPainelAberto(qual) {   // abre (não fecha) um painel
 
 function irParaLugar(id) {
   fecharPainel();
+  // saiu do bar tonto ou bêbado: o Homem Invisível aproveita (cena "alcool_ataque")
+  if ((estado.flags.alcool || 0) >= 10 && estado.flags.lugar === "bar" && id !== "bar") {
+    return mostrarCena("alcool_ataque");
+  }
   // regra do hotel: ninguém circula de 22h às 6h
   if (valorDeFlag(estado, "@noite") && id !== "suite14" && !estado.flags.noite_livre) {
     aplicarEfeitos(estado, { barras: { suspeita: 15 }, tempo: 5 });

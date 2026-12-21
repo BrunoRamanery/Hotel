@@ -210,6 +210,7 @@ function aplicarEfeitos(estado, ef) {
   });
 
   // tempo (por último, para a Fome já refletir as ações acima)
+  if (ef.sono) estado.flags.alcool = 0;               // dormir zera o álcool
   const fator = ef.sono ? 0.5 : 1;
   if (ef.tempo) avancarTempo(estado, ef.tempo, fator);
   if (ef.ate) avancarTempoAte(estado, ef.ate, fator);
@@ -276,6 +277,10 @@ function avisosDeStatus(estado) {
   if (!estado.flags.fome_ativa) return [];
   const h = Math.floor((estado.minutos % MIN_POR_DIA) / 60);
   const a = [];
+  const alc = estado.flags.alcool || 0;
+  if (alc >= 14) a.push(`Você está bêbado. O sono pesa e o chão balança.`);
+  else if (alc >= 10) a.push(`Você está tonto. Andar sozinho por aí agora pode dar problema.`);
+  else if (alc >= 4) a.push(`Você está alegre: o mundo parece um pouco mais leve.`);
   if (estado.fome <= 35) a.push(`Você está com fome. ${textoProximaRefeicao(estado)}; a água do refeitório está sempre disponível.`);
   if (estado.cansaco <= 30) a.push(`Você está exausto. Um cochilo ajuda, e à noite o certo é dormir na Suíte 14.`);
   if (estado.suspeita >= 85) a.push(`PERIGO: a Suspeita está quase em 100. Algo no hotel vai reagir. Tome um banho na Suíte 14 agora.`);

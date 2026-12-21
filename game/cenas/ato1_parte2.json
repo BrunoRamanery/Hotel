@@ -3428,6 +3428,26 @@
         ]
       },
       {
+        "id": "beb_op",
+        "texto": "Pedir uma bebida ao Jehan",
+        "destino": "bar_bebida",
+        "se": [
+          {
+            "flag": "jehan_estado",
+            "valor": "concluido"
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
+          },
+          {
+            "flag": "alcool",
+            "max": 13
+          }
+        ]
+      },
+      {
         "id": "mapa",
         "texto": "Abrir o mapa",
         "destino": "@mapa"
@@ -12747,5 +12767,398 @@
     },
     "destino_auto": "hub_suite14",
     "fundo": "suite14"
+  },
+  {
+    "id": "bar_bebida",
+    "narrativa": [
+      "Jehan apoia as mãos no balcão e inclina a cabeça, esperando.",
+      {
+        "quem": "jehan",
+        "texto": "O que vai ser?"
+      },
+      {
+        "texto": "Ele olha para você com um meio sorriso. “Vai com calma, hein.”",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 10
+          },
+          {
+            "flag": "alcool",
+            "max": 13
+          }
+        ]
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "beb_fraca",
+        "texto": "Sidra da Casa (fraca)",
+        "destino": "bebe_fraca"
+      },
+      {
+        "id": "beb_media",
+        "texto": "Vinho da Adega Velha (média)",
+        "destino": "bebe_media"
+      },
+      {
+        "id": "beb_forte",
+        "texto": "Aguardente de Âmbar (forte)",
+        "destino": "bebe_forte"
+      },
+      {
+        "id": "beb_nada",
+        "texto": "Deixar para lá",
+        "destino": "bar_base"
+      }
+    ],
+    "fundo": "bar"
+  },
+  {
+    "id": "bebe_fraca",
+    "chegada": {
+      "somar": {
+        "alcool": 1
+      },
+      "barras": {
+        "cansaco": -2
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "Jehan serve uma sidra dourada e gelada, de maçã verde. Tem gosto de verão num lugar onde nunca faz sol.",
+      {
+        "texto": "Você continua <b>sóbrio</b>.",
+        "se": {
+          "flag": "alcool",
+          "max": 3
+        }
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>alegre</b>: tudo parece um pouco mais leve.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 4
+          },
+          {
+            "flag": "alcool",
+            "max": 9
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>tonto</b>. O chão balança. Se sair do bar andando assim, algo pode te perseguir.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 10
+          },
+          {
+            "flag": "alcool",
+            "max": 13
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>bêbado</b>. As pálpebras pesam e o balcão vira um barco.",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "beb_outra",
+        "texto": "Pedir outra bebida",
+        "destino": "bar_bebida",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_voltar",
+        "texto": "Voltar ao balcão",
+        "destino": "bar_base",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_chega",
+        "texto": "Continuar",
+        "destino": "bebado_expulsa",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "fundo": "bar"
+  },
+  {
+    "id": "bebe_media",
+    "chegada": {
+      "somar": {
+        "alcool": 4
+      },
+      "barras": {
+        "cansaco": -6,
+        "sanidade": 1
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "Ele abre uma garrafa de rótulo desbotado e serve um vinho escuro, quase preto. Cheira a madeira velha e a segredo.",
+      {
+        "texto": "Você continua <b>sóbrio</b>.",
+        "se": {
+          "flag": "alcool",
+          "max": 3
+        }
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>alegre</b>: tudo parece um pouco mais leve.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 4
+          },
+          {
+            "flag": "alcool",
+            "max": 9
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>tonto</b>. O chão balança. Se sair do bar andando assim, algo pode te perseguir.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 10
+          },
+          {
+            "flag": "alcool",
+            "max": 13
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>bêbado</b>. As pálpebras pesam e o balcão vira um barco.",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "beb_outra",
+        "texto": "Pedir outra bebida",
+        "destino": "bar_bebida",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_voltar",
+        "texto": "Voltar ao balcão",
+        "destino": "bar_base",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_chega",
+        "texto": "Continuar",
+        "destino": "bebado_expulsa",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "fundo": "bar"
+  },
+  {
+    "id": "bebe_forte",
+    "chegada": {
+      "somar": {
+        "alcool": 7
+      },
+      "barras": {
+        "cansaco": -10,
+        "sanidade": 1
+      },
+      "tempo": 10
+    },
+    "narrativa": [
+      "O copo é pequeno e a bebida é cor de âmbar, grossa como mel. Desce queimando e deixa um calor que sobe até as orelhas.",
+      {
+        "texto": "Você continua <b>sóbrio</b>.",
+        "se": {
+          "flag": "alcool",
+          "max": 3
+        }
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>alegre</b>: tudo parece um pouco mais leve.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 4
+          },
+          {
+            "flag": "alcool",
+            "max": 9
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>tonto</b>. O chão balança. Se sair do bar andando assim, algo pode te perseguir.",
+        "se": [
+          {
+            "flag": "alcool",
+            "min": 10
+          },
+          {
+            "flag": "alcool",
+            "max": 13
+          }
+        ]
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Você está <b>bêbado</b>. As pálpebras pesam e o balcão vira um barco.",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "beb_outra",
+        "texto": "Pedir outra bebida",
+        "destino": "bar_bebida",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_voltar",
+        "texto": "Voltar ao balcão",
+        "destino": "bar_base",
+        "se": {
+          "flag": "alcool",
+          "max": 13
+        }
+      },
+      {
+        "id": "beb_chega",
+        "texto": "Continuar",
+        "destino": "bebado_expulsa",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      }
+    ],
+    "fundo": "bar"
+  },
+  {
+    "id": "bebado_expulsa",
+    "chegada": {
+      "tempo": 5
+    },
+    "narrativa": [
+      "O balcão balança. Você tenta falar e as palavras escorregam.",
+      {
+        "quem": "thiago",
+        "texto": "Jehan... mais uma... só mais uma..."
+      },
+      {
+        "quem": "jehan",
+        "texto": "Chega por hoje, Thiago. Vai para o quarto. Eu não vou te carregar."
+      },
+      "Você se levanta devagar. O bar gira uma vez, devagar, e a porta parece estar mais longe do que devia."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "alcool_ataque",
+    "fundo": "bar"
+  },
+  {
+    "id": "alcool_ataque",
+    "chegada": {
+      "somar": {
+        "fragmentos": 1
+      },
+      "barras": {
+        "sanidade": -4,
+        "vida": -2
+      },
+      "flags": {
+        "lugar": "suite14"
+      },
+      "tempo": 20
+    },
+    "narrativa": [
+      "Você segue pelo corredor com a mão na parede. As portas dançam e a luz do teto se alonga como um chiclete.",
+      "Alguma coisa na sua nuca esfria.",
+      {
+        "quem": "voz",
+        "texto": "Cheirinho de bebida. Que beleza."
+      },
+      "Uma mão que você não vê te agarra pelo colarinho, te vira de ponta-cabeça por um instante e te larga. O chão vem mais rápido do que devia.",
+      {
+        "quem": "voz",
+        "texto": "Humano bêbado: o meu brinquedo preferido."
+      },
+      "A risada some pelo corredor. Você engatinha, tateia, e quando acha a porta da suíte, não lembra como chegou.",
+      {
+        "texto": "Você apaga no chão do quarto, de roupa e tudo.",
+        "se": {
+          "flag": "alcool",
+          "min": 14
+        }
+      },
+      {
+        "estilo": "sistema",
+        "texto": "O álcool atrai o Homem Invisível. <b>+1 fragmento</b>. Sua Sanidade caiu."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "corredor"
   }
 ]
