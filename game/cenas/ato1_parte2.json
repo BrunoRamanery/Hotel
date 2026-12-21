@@ -3,7 +3,8 @@
     "id": "regra_noite",
     "chegada": {
       "flags": {
-        "lugar": "suite14"
+        "lugar": "suite14",
+        "mordomo_visto": true
       }
     },
     "narrativa": [
@@ -498,6 +499,19 @@
           {
             "flag": "nix_estado",
             "diferente": "concluida"
+          },
+          {
+            "flag": "eug_estado",
+            "valor": "ingredientes"
+          },
+          {
+            "flag": "eug_dia",
+            "valor": "@dia"
+          },
+          {
+            "flag": "@hora",
+            "min": 12,
+            "max": 21
           }
         ]
       },
@@ -3086,56 +3100,6 @@
     "fundo": "salao_festas"
   },
   {
-    "id": "nix_oferta",
-    "chegada": {
-      "flags": {
-        "nix_estado": "pedido"
-      },
-      "conhece": [
-        "nix"
-      ],
-      "mapa": [
-        "estoque"
-      ],
-      "marcadores": [
-        {
-          "area": "estoque",
-          "texto": "Vassoura para a Nix"
-        }
-      ],
-      "tempo": 6
-    },
-    "narrativa": [
-      "Uma camareira varre o tapete do corredor com uma pressa quase furiosa. Mal ergue os olhos, mas ao notar você, a vassoura trava no meio de um movimento.",
-      {
-        "quem": "thiago",
-        "texto": "Oi. Você é a Nix? A Lily comentou de você."
-      },
-      {
-        "quem": "nix",
-        "texto": "A Lily fala demais. Mas é, sou eu."
-      },
-      {
-        "quem": "nix",
-        "texto": "Olha, desculpa a grosseria, mas estou atrasada em tudo. Tem quarto por limpar, bandeja por levar, e a minha vassoura quebrou no meio do serviço."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Posso ajudar em alguma coisa?"
-      },
-      "Ela hesita. Dá uma olhada rápida para o corredor vazio e abaixa a voz.",
-      {
-        "quem": "nix",
-        "texto": "Pode. No estoque tem uma vassoura de palha, nova. Se você buscar, eu adianto o resto. E, olha, isso fica entre nós. Os supervisores não gostam que a gente peça favor a hóspede."
-      }
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "hub_corredores",
-    "fundo": "corredor"
-  },
-  {
     "id": "estoque_vassoura",
     "chegada": {
       "tempo": 12
@@ -3275,6 +3239,39 @@
               "max": 21
             }
           ]
+        },
+        {
+          "quem": "nix",
+          "horas": "à noite (depois do ataque)",
+          "base": [
+            {
+              "flag": "lily_conhecida",
+              "valor": true
+            },
+            {
+              "flag": "ataque_feito",
+              "valor": true
+            }
+          ],
+          "se": [
+            {
+              "flag": "lily_conhecida",
+              "valor": true
+            },
+            {
+              "flag": "ataque_feito",
+              "valor": true
+            },
+            {
+              "flag": "nix_bar_ini",
+              "diferente": true
+            },
+            {
+              "flag": "@hora",
+              "min": 19,
+              "max": 21
+            }
+          ]
         }
       ]
     },
@@ -3398,6 +3395,30 @@
           {
             "flag": "nix_dia",
             "valor": "@dia"
+          },
+          {
+            "flag": "@hora",
+            "min": 19,
+            "max": 21
+          }
+        ]
+      },
+      {
+        "id": "nix_bar_op",
+        "texto": "Sentar ao lado da Nix, que está sozinha no balcão",
+        "destino": "nix_bar",
+        "se": [
+          {
+            "flag": "lily_conhecida",
+            "valor": true
+          },
+          {
+            "flag": "ataque_feito",
+            "valor": true
+          },
+          {
+            "flag": "nix_bar_ini",
+            "diferente": true
           },
           {
             "flag": "@hora",
@@ -3709,7 +3730,8 @@
     "chegada": {
       "flags": {
         "eug_estado": "ingredientes",
-        "nix_gatilho": true
+        "nix_gatilho": true,
+        "eug_dia": "@dia"
       },
       "conhece": [
         "eugenie"
@@ -3790,163 +3812,6 @@
       "padrao": "nix_q1",
       "raiz": true
     }
-  },
-  {
-    "id": "nix_q1",
-    "chegada": {
-      "flags": {
-        "nix_gatilho": false,
-        "ing_dia": "@dia"
-      },
-      "tempo": 8
-    },
-    "narrativa": [
-      "Ao girar a chave, você nota que a porta já estava destrancada. Dentro da suíte, uma camareira de uniforme cinza fecha uma gaveta com um estalo e dá um pulo ao vê-lo.",
-      {
-        "quem": "nix",
-        "texto": "Ah. Desculpe! Eu estava só conferindo o quarto. Rotina. Você é o hóspede da catorze?"
-      },
-      {
-        "quem": "thiago",
-        "texto": "Sou. E você?"
-      },
-      {
-        "quem": "nix",
-        "texto": "Nix, da governança. Me avisaram que a suíte tinha recebido visita estranha. Eu confiro."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Visita estranha?"
-      },
-      {
-        "quem": "nix",
-        "texto": "Coisa de hotel. Esquece. Quem é você, afinal? Chegou há pouco, né?"
-      },
-      "Vocês conversam um pouco. Ela pergunta do convite, de quem o enviou, e você conta sobre uma amiga que patrocina o evento.",
-      {
-        "quem": "thiago",
-        "texto": "A propósito, eu estou tentando aprender a cozinhar. Falta de ingredientes, falta de tudo."
-      },
-      {
-        "quem": "nix",
-        "texto": "Ingredientes simples? Isso eu consigo. Deixa comigo. Amanhã cedo eu deixo na sua porta."
-      },
-      "Ela sai com o pano no ombro, rápida como veio. Você olha para a gaveta que ela fechou e não consegue lembrar se estava aberta antes."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "suite_base",
-    "fundo": "suite14"
-  },
-  {
-    "id": "nix_q2",
-    "chegada": {
-      "flags": {
-        "nix_gatilho": false,
-        "ing_dia": "@dia"
-      },
-      "tempo": 8
-    },
-    "narrativa": [
-      "Ao girar a chave, você nota que a porta já estava destrancada. Uma camareira de uniforme cinza vira-se com um pano na mão. Ela o reconhece no mesmo instante.",
-      {
-        "quem": "nix",
-        "texto": "Ah, então é você. O hóspede da catorze. A Lily comentou que ligou para o quarto à noite."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Ela ligou. Você é a Nix da Lily, então."
-      },
-      {
-        "quem": "nix",
-        "texto": "Se é pra ser conhecida pelo nome dela, sim. Sou a Nix. Estava só olhando o quarto."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Eu queria perguntar uma coisa: preciso de ingredientes simples para aprender a cozinhar."
-      },
-      {
-        "quem": "nix",
-        "texto": "Cozinhar? Hmm. Eu estou ocupada, mas dou um jeito. Amanhã cedo eu deixo na sua porta."
-      },
-      "Ela sai e deixa no ar um cheiro de sabão e de pressa. Você tem a impressão de que alguma coisa nesta suíte mudou de lugar."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "suite_base",
-    "fundo": "suite14"
-  },
-  {
-    "id": "nix_q4",
-    "chegada": {
-      "flags": {
-        "nix_gatilho": false,
-        "ing_dia": "@dia"
-      },
-      "tempo": 8
-    },
-    "narrativa": [
-      "Ao girar a chave, você encontra a porta aberta. A camareira de uniforme cinza se vira com um pano na mão e ergue as sobrancelhas.",
-      {
-        "quem": "nix",
-        "texto": "Você de novo. E sem a minha vassoura, pelo jeito."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Ainda vou buscar no estoque. Mas queria te pedir outra coisa: ingredientes simples, para aprender a cozinhar."
-      },
-      {
-        "quem": "nix",
-        "texto": "Ingredientes? Hmm. Você me ajuda e eu te ajudo, é justo. Amanhã cedo eu deixo na sua porta. Mas traz a vassoura, hein?"
-      },
-      "Ela some pela porta com o pano no ombro."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "suite_base",
-    "fundo": "suite14"
-  },
-  {
-    "id": "nix_q3",
-    "chegada": {
-      "flags": {
-        "nix_gatilho": false,
-        "ing_dia": "@dia"
-      },
-      "tempo": 8
-    },
-    "narrativa": [
-      "Ao girar a chave, você encontra a porta aberta. A camareira de uniforme cinza endireita a cabeça ao vê-lo, com um sorriso torto.",
-      {
-        "quem": "nix",
-        "texto": "Novamente você aqui."
-      },
-      {
-        "quem": "thiago",
-        "texto": "A suíte é minha, tecnicamente."
-      },
-      {
-        "quem": "nix",
-        "texto": "É. Eu só estava olhando o quarto. Rotina. Como você me ajudou com a vassoura, eu vou te ajudar também."
-      },
-      {
-        "quem": "thiago",
-        "texto": "Estou procurando ingredientes simples para aprender a cozinhar."
-      },
-      {
-        "quem": "nix",
-        "texto": "Fácil. Amanhã cedo eu deixo na sua porta."
-      },
-      "Ela some pela porta antes mesmo de você piscar."
-    ],
-    "dados": {
-      "raiz": true
-    },
-    "destino_auto": "suite_base",
-    "fundo": "suite14"
   },
   {
     "id": "ingredientes_recebidos",
@@ -5239,6 +5104,10 @@
         {
           "area": "hall",
           "texto": "A médica quer rever o seu curativo (clínica)"
+        },
+        {
+          "area": "bar",
+          "texto": "Nix está no bar (à noite)"
         }
       ]
     },
@@ -12495,5 +12364,388 @@
     },
     "destino_auto": "hub_salao_festas",
     "fundo": "salao_festas"
+  },
+  {
+    "id": "nix_oferta",
+    "chegada": {
+      "flags": {
+        "nix_estado": "pedido",
+        "nix_ja_apresentada": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "mapa": [
+        "estoque"
+      ],
+      "marcadores": [
+        {
+          "area": "estoque",
+          "texto": "Vassoura para a Nix"
+        }
+      ],
+      "tempo": 6
+    },
+    "narrativa": [
+      "Uma camareira varre o tapete do corredor com uma pressa quase furiosa. Mal ergue os olhos, mas ao notar você, a vassoura trava no meio de um movimento.",
+      {
+        "texto": "Ela te olha de cima a baixo. “Você de novo. O hóspede da catorze.”",
+        "se": {
+          "flag": "nix_ja_apresentada",
+          "valor": true
+        }
+      },
+      {
+        "quem": "thiago",
+        "texto": "Oi. Você é a Nix? A Lily comentou de você.",
+        "se": {
+          "flag": "nix_ja_apresentada",
+          "diferente": true
+        }
+      },
+      {
+        "quem": "nix",
+        "texto": "A Lily me mandou ficar de olho em você, é? Ela fala demais. Mas é, sou a Nix.",
+        "se": {
+          "flag": "nix_ja_apresentada",
+          "diferente": true
+        }
+      },
+      {
+        "quem": "nix",
+        "texto": "Olha, desculpa a grosseria, mas estou atrasada em tudo. Tem quarto por limpar, bandeja por levar, e a minha vassoura está quase desmontando."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Posso ajudar em alguma coisa?"
+      },
+      "Ela hesita. Dá uma olhada rápida para o corredor vazio e abaixa a voz.",
+      {
+        "quem": "nix",
+        "texto": "Pode. No estoque tem uma vassoura de palha, nova. Se você buscar e me trouxer, eu adianto o resto. E, olha, isso fica entre nós. Os supervisores não gostam que a gente peça favor a hóspede."
+      },
+      {
+        "estilo": "sistema",
+        "texto": "Esta missão é <b>curta</b>: só vale hoje, antes de você dormir. Se deixar passar, a Nix não fala mais disso."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_corredores",
+    "fundo": "corredor"
+  },
+  {
+    "id": "nix_q1",
+    "chegada": {
+      "flags": {
+        "nix_gatilho": false,
+        "ing_dia": "@dia",
+        "nix_ja_apresentada": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "tempo": 8
+    },
+    "narrativa": [
+      "Ao girar a chave, você nota que a porta já estava destrancada. Dentro da suíte, uma camareira de uniforme cinza fecha uma gaveta com um estalo e dá um pulo ao vê-lo.",
+      {
+        "quem": "nix",
+        "texto": "Ah. Desculpe! Eu estava só conferindo o quarto. Rotina. Você é o hóspede da catorze?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Sou. E você?"
+      },
+      {
+        "quem": "nix",
+        "texto": "Nix, da governança. Me avisaram que a suíte tinha recebido visita estranha. Eu confiro."
+      },
+      "Você tira do bolso a lista da Eugénie e entrega a ela: pão, ovos, algum tempero, frutas.",
+      {
+        "quem": "nix",
+        "texto": "Hm. Difícil. Mas eu consigo. Entrego amanhã."
+      },
+      "Ela sai com o pano no ombro, rápida como veio. Você olha para a gaveta que ela fechou e não consegue lembrar se estava aberta antes."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "suite_base",
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_q2",
+    "chegada": {
+      "flags": {
+        "nix_gatilho": false,
+        "ing_dia": "@dia",
+        "nix_ja_apresentada": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "tempo": 8
+    },
+    "narrativa": [
+      "Ao girar a chave, você nota que a porta já estava destrancada. Uma camareira de uniforme cinza se vira com um pano na mão e te olha com atenção.",
+      {
+        "quem": "thiago",
+        "texto": "Desculpe. Você conhece a Lily?"
+      },
+      {
+        "quem": "nix",
+        "texto": "Lily? Minha amiga! Então você é o amigo que ela comentou. Você é o Thiago, né?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Sou. E você?"
+      },
+      {
+        "quem": "nix",
+        "texto": "Nix. Da governança. Estava só olhando o quarto."
+      },
+      "Você tira do bolso a lista da Eugénie e entrega a ela: pão, ovos, algum tempero, frutas.",
+      {
+        "quem": "nix",
+        "texto": "Hm. Difícil. Mas eu consigo. Entrego amanhã."
+      },
+      "Ela sai deixando um cheiro de sabão e de pressa. Você tem a impressão de que alguma coisa na suíte mudou de lugar."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "suite_base",
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_q4",
+    "chegada": {
+      "flags": {
+        "nix_gatilho": false,
+        "ing_dia": "@dia",
+        "nix_ja_apresentada": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "tempo": 8
+    },
+    "narrativa": [
+      "Ao girar a chave, você encontra a porta aberta. A camareira de uniforme cinza se vira com um pano na mão e ergue as sobrancelhas.",
+      {
+        "quem": "nix",
+        "texto": "Ah, você de novo. E sem a minha vassoura ainda, pelo jeito."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Ainda vou buscar no estoque. Mas a Eugénie me deu uma lista de ingredientes simples, para aprender a cozinhar."
+      },
+      "Você tira do bolso a lista da Eugénie e entrega a ela: pão, ovos, algum tempero, frutas.",
+      {
+        "quem": "nix",
+        "texto": "Hm. Difícil. Mas eu consigo. Entrego amanhã."
+      },
+      {
+        "quem": "nix",
+        "texto": "Mas traz a vassoura, hein?"
+      },
+      "Ela some pela porta com o pano no ombro."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "suite_base",
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_q3",
+    "chegada": {
+      "flags": {
+        "nix_gatilho": false,
+        "ing_dia": "@dia",
+        "nix_ja_apresentada": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "tempo": 8
+    },
+    "narrativa": [
+      "Ao girar a chave, você encontra a porta aberta. A camareira de uniforme cinza endireita a cabeça ao vê-lo e abre um sorriso grande.",
+      {
+        "quem": "nix",
+        "texto": "Olha quem é! Obrigada de novo pela vassoura, de verdade."
+      },
+      "Você tira do bolso a lista da Eugénie e entrega a ela: pão, ovos, algum tempero, frutas.",
+      {
+        "quem": "nix",
+        "texto": "Hm. Difícil. Mas eu consigo. Entrego amanhã."
+      },
+      "Ela some pela porta antes mesmo de você piscar."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "suite_base",
+    "fundo": "suite14"
+  },
+  {
+    "id": "nix_bar",
+    "chegada": {
+      "flags": {
+        "nix_bar_ini": true
+      },
+      "conhece": [
+        "nix"
+      ],
+      "relacoes": {
+        "nix": {
+          "afeto": 3
+        }
+      },
+      "tempo": 25,
+      "tirar_marcadores_texto": [
+        {
+          "area": "bar",
+          "texto": "Nix está no bar (à noite)"
+        }
+      ]
+    },
+    "narrativa": [
+      "O bar está quase vazio. Na ponta do balcão, de ombros caídos e sapatos nas mãos, está a Nix. Jehan acaba de deslizar um copo na frente dela.",
+      {
+        "quem": "nix",
+        "texto": "Thiago! Senta. Eu estou morta, e isso nem é piada neste hotel."
+      },
+      "Você se senta no banco ao lado. Ela gira o copo devagar, sem beber.",
+      {
+        "quem": "nix",
+        "texto": "Dia horrível. Quarto de hóspede que não sai da cama, um que vomitou no tapete... E ninguém pergunta como a gente está."
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu pergunto. Como você está?"
+      },
+      "Ela sorri pela primeira vez no dia, de lado.",
+      {
+        "quem": "nix",
+        "texto": "Cansada. Mas agora melhor. E você? Você fala pouco de si. Eu só sei que é órfão e que quase morreu na semana passada. Quem é o Thiago de verdade?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu mesmo não sei direito."
+      },
+      {
+        "quem": "nix",
+        "texto": "Boa resposta. Ninguém aqui sabe quem é, de verdade. Eu gosto disso em você."
+      },
+      "Os dois ficam um tempo em silêncio, ouvindo o barulho do gelo no copo. Ela termina a bebida de um gole.",
+      {
+        "quem": "nix",
+        "texto": "Olha... meus pés não me levam mais. Você me acompanha até o meu quarto? É perto. Só até a porta."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "opcoes": [
+      {
+        "id": "nix_bar_aceita",
+        "texto": "“Claro. Eu te acompanho.”",
+        "destino": "nix_bar_corredor"
+      }
+    ],
+    "fundo": "bar"
+  },
+  {
+    "id": "nix_bar_corredor",
+    "chegada": {
+      "conhece": [
+        "mordomo"
+      ],
+      "tempo": 12
+    },
+    "narrativa": [
+      "Vocês saem do bar juntos e atravessam o corredor, devagar, com a Nix apoiada de leve no seu braço. O hotel parece mais silencioso do que de costume.",
+      "No fim do corredor há uma porta de ferro com uma placa discreta: “Somente funcionários”. Nix está a três passos dela quando uma sombra se destaca da parede.",
+      {
+        "texto": "Um homem enorme, de rosto cheio de cicatrizes, com um terno impecável: o mesmo que mandou você de volta ao quarto, uma noite dessas.",
+        "se": {
+          "flag": "mordomo_visto",
+          "valor": true
+        }
+      },
+      {
+        "texto": "Um homem enorme, de rosto cheio de cicatrizes, com um terno impecável. A cabeça dele quase toca o teto. Você nunca o tinha visto de perto.",
+        "se": {
+          "flag": "mordomo_visto",
+          "diferente": true
+        }
+      },
+      {
+        "quem": "mordomo",
+        "texto": "Boa noite. Aonde o senhor vai?"
+      },
+      {
+        "quem": "thiago",
+        "texto": "Eu estou só acompanhando a Nix até o quarto dela."
+      },
+      {
+        "quem": "mordomo",
+        "texto": "Hóspedes não entram na área dos funcionários."
+      },
+      "A voz dele é baixa, educadíssima, e por isso mesmo assusta.",
+      {
+        "quem": "nix",
+        "texto": "Perdão, senhor. Foi um erro meu, eu pedi. Boa noite, Thiago."
+      },
+      "Ela abaixa a cabeça, passa pela porta de ferro sem olhar para trás, e a porta se fecha com um estalo seco.",
+      {
+        "quem": "mordomo",
+        "texto": "Que isto não se repita."
+      },
+      "Ele te acompanha de volta até a porta da suíte, sem pressa e sem fazer mais nenhuma pergunta."
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "nix_bar_fim",
+    "fundo": "corredor"
+  },
+  {
+    "id": "nix_bar_fim",
+    "chegada": {
+      "flags": {
+        "nix_bar_estado": "concluida",
+        "mordomo_visto": true,
+        "lugar": "suite14"
+      },
+      "relacoes": {
+        "mordomo": {
+          "afeto": -8
+        },
+        "nix": {
+          "afeto": 4
+        }
+      },
+      "barras": {
+        "suspeita": 8,
+        "sanidade": -2
+      },
+      "tempo": 5
+    },
+    "narrativa": [
+      {
+        "estilo": "sistema",
+        "texto": "Missão concluída: <b>Nix no Bar</b>. Sua <b>Suspeita</b> subiu e a sua relação com o <b>Mordomo</b> ficou ruim. A relação com a Nix mudou."
+      }
+    ],
+    "dados": {
+      "raiz": true
+    },
+    "destino_auto": "hub_suite14",
+    "fundo": "suite14"
   }
 ]
