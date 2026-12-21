@@ -1239,6 +1239,7 @@ exec(open(__file__.rsplit("/",1)[0] + "/arvore_v3.py", encoding="utf-8").read())
 exec(open(__file__.rsplit("/",1)[0] + "/pre_baile_v160.py", encoding="utf-8").read())
 exec(open(__file__.rsplit("/",1)[0] + "/nix_v161.py", encoding="utf-8").read())
 exec(open(__file__.rsplit("/",1)[0] + "/bebida_v162.py", encoding="utf-8").read())
+exec(open(__file__.rsplit("/",1)[0] + "/imagens_v163.py", encoding="utf-8").read())
 
 json.dump(C, open(sys.argv[1], "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 print(len(C), "cenas geradas (parte 2)")

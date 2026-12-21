@@ -11978,7 +11978,7 @@
         }
       }
     ],
-    "fundo": "suite14"
+    "fundo": "quarto_nix"
   },
   {
     "id": "nix_r_vestido",
@@ -12052,7 +12052,7 @@
       "raiz": true
     },
     "destino_auto": "nix_r_saida",
-    "fundo": "suite14"
+    "fundo": "quarto_nix"
   },
   {
     "id": "nix_r_saida",
@@ -12107,7 +12107,7 @@
       "raiz": true
     },
     "destino_auto": "hub_refeitorio",
-    "fundo": "refeitorio"
+    "fundo": "area_funcionarios"
   },
   {
     "id": "eug_bar",
@@ -12292,7 +12292,7 @@
       "raiz": true
     },
     "destino_auto": "hub_suite14",
-    "fundo": "salao_festas"
+    "fundo": "sacada"
   },
   {
     "id": "baile_nix_porta",
@@ -12732,7 +12732,7 @@
       "raiz": true
     },
     "destino_auto": "nix_bar_fim",
-    "fundo": "corredor"
+    "fundo": "area_funcionarios"
   },
   {
     "id": "nix_bar_fim",

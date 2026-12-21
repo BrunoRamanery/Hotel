@@ -56,7 +56,7 @@ const PERSONAGENS = {
   aurora:   { nome: "Aurora",   retrato: "img/retratos/aurora.jpg" },
   // Baile da Fundação (sem retrato ainda)
   conde:    { nome: "O Conde",  retrato: null },
-  mordomo:  { nome: "Mordomo",  retrato: null },
+  mordomo:  { nome: "Mordomo",  retrato: "img/retratos/mordomo.jpg" },
   marta:    { nome: "Marta",    retrato: null },
   cesar:    { nome: "César",    retrato: null }
 };
