@@ -189,7 +189,7 @@ cena("maya_encontro", [
     "Uma cachorrinha de pelo caramelo, com uma listra branca descendo da testa até o focinho, o peito claro e as patas da frente brancas, salpicadas de pintinhas marrons. As orelhas caem, mansas. Os olhos escuros fitam você com uma ternura que parte o coração.",
     "Mas o pelo dela é translúcido. Através do corpo, você enxerga o desenho do mármore no chão.",
     "Ninguém mais no hall parece vê-la.",
-    "Ela encosta o focinho na sua mão. Depois olha para a porta do refeitório, e de novo para você. As costelas aparecem sob o pelo claro.",
+    f("maya", "<i>Ela encosta o focinho na sua mão. Depois olha para a porta do refeitório, e de novo para você. As costelas aparecem sob o pelo claro.</i>"),
     pens("Ela está com fome. E com sede."),
     sis("Dica: no refeitório você pode pegar <b>comida</b> e <b>água</b> para levar. Uma vez por dia você pode dar <b>água</b> a ela, e uma vez por dia, <b>comida</b>. Cada gesto aproxima vocês.",
         ao={"flags": {"maya_vista": True}, "conhece": ["maya"], "hud": ["social"],
@@ -199,10 +199,10 @@ cena("maya_encontro", [
 cena("hall_base", [
     "O hall de entrada. O balcão da recepção, o elevador de grades douradas e, ao fundo, as portas pesadas que dão para o portão. Estão fechadas.",
     n("Desde ontem, o hotel parece outro: guirlandas escuras, fitas douradas e cartazes do aniversário se espalham por todo canto.", se={"flag": "clinica_ataque"}),
-    n("Maya cochila aos seus pés, quase invisível à luz do lustre, de barriga cheia e satisfeita.", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "valor": "@dia"}, {"flag": "maya_comida_dia", "valor": "@dia"}]),
-    n("Maya olha para você, esperançosa. Ela já bebeu, mas ainda parece com fome.", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "valor": "@dia"}, {"flag": "maya_comida_dia", "diferente": "@dia"}]),
-    n("Maya olha para você, esperançosa. Ela já comeu, mas ainda parece com sede.", se=[{"flag": "maya_vista"}, {"flag": "maya_comida_dia", "valor": "@dia"}, {"flag": "maya_agua_dia", "diferente": "@dia"}]),
-    n("Maya olha para você, esperançosa. Você não tem o que oferecer a ela.", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "diferente": "@dia"}, {"flag": "maya_comida_dia", "diferente": "@dia"}]),
+    f("maya", "<i>Maya cochila aos seus pés, quase invisível à luz do lustre, de barriga cheia e satisfeita.</i>", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "valor": "@dia"}, {"flag": "maya_comida_dia", "valor": "@dia"}]),
+    f("maya", "<i>Maya olha para você, esperançosa. Ela já bebeu, mas ainda parece com fome.</i>", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "valor": "@dia"}, {"flag": "maya_comida_dia", "diferente": "@dia"}]),
+    f("maya", "<i>Maya olha para você, esperançosa. Ela já comeu, mas ainda parece com sede.</i>", se=[{"flag": "maya_vista"}, {"flag": "maya_comida_dia", "valor": "@dia"}, {"flag": "maya_agua_dia", "diferente": "@dia"}]),
+    f("maya", "<i>Maya olha para você, esperançosa. Você não tem o que oferecer a ela.</i>", se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "diferente": "@dia"}, {"flag": "maya_comida_dia", "diferente": "@dia"}]),
 ], opcoes=[
     op("maya_dar_agua", "Dar água à Maya", "maya_bebe",
        se=[{"flag": "maya_vista"}, {"flag": "maya_agua_dia", "diferente": "@dia"}],
@@ -216,7 +216,7 @@ cena("hall_base", [
 
 cena("maya_bebe", [
     "Você se agacha e derrama um pouco de água na tampa da garrafa, bem perto do focinho dela.",
-    "Maya bebe com pressa, depois devagar, e levanta os olhos escuros para você. Parece dizer obrigada do único jeito que sabe.",
+    f("maya", "<i>Maya bebe com pressa, depois devagar, e levanta os olhos escuros para você. Parece dizer obrigada do único jeito que sabe.</i>"),
     sis("Sua relação com <b>Maya</b> aumentou. Uma vez por dia você pode dar água a ela, e uma vez por dia, comida."),
 ], destino_auto="hall_base",
    chegada={"tirar_itens": ["agua"], "flags": {"maya_agua_dia": "@dia"},
@@ -225,7 +225,7 @@ cena("maya_bebe", [
 
 cena("maya_come", [
     "Você se agacha e abre a marmita no chão, perto do focinho dela.",
-    "Maya cheira, hesita, e então come com cuidado, como quem não quer incomodar. Depois lambe a sua mão, e a sensação é de uma brisa fria e boa.",
+    f("maya", "<i>Maya cheira, hesita, e então come com cuidado, como quem não quer incomodar. Depois lambe a sua mão, e a sensação é de uma brisa fria e boa.</i>"),
     "Quando ela se deita ao seu lado, de barriga cheia, o hall parece menos frio.",
     sis("Sua relação com <b>Maya</b> aumentou."),
 ], destino_auto="hall_base",
